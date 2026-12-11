@@ -113,11 +113,15 @@ function columnOrder(card) {
   return keys;
 }
 
-function pickDisplay(columns, tier) {
+function pickDisplay(columns, tier, card) {
   const keys = columnOrder({ columns });
   if (!tierIncludesCodes(tier)) {
     return keys.filter((k) => k !== 'code');
   }
+  // Cards list codes on their rows, not as a declared column. At full tier
+  // the codes get their own leading column so every drawn code has an x.
+  const hasCodes = (card.sections || []).some((s) => s.rows.some((r) => r.code));
+  if (hasCodes && !keys.includes('code')) return ['code', ...keys];
   return keys;
 }
 
@@ -163,7 +167,7 @@ export function renderCard(card, rectCpt, tier, theme) {
     h: rectCpt.h - 2n * PAD_Y,
   };
 
-  const columns = pickDisplay(card.columns || [], tier);
+  const columns = pickDisplay(card.columns || [], tier, card);
   const maxAmountLen = maxAmountLength(card);
   const colWidths = computeColumnWidths(columns, maxAmountLen, fontSizeBody);
 
