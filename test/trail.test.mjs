@@ -133,7 +133,7 @@ test('trail: link with backward time order warns', () => {
   t = addNode(t, makeNode(e4, 1));
   t = addLink(t, {
     from: 'n_4_1', to: 'n_3_0', // later -> earlier
-    kind: 'manual', basis: 'manual',
+    kind: 'drawn', basis: 'manual',
   });
   const result = validateTrail(t, l.view());
   assert.equal(result.ok, false);
