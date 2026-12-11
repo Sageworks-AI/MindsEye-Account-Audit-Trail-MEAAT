@@ -45,7 +45,7 @@ function metricsTbl() {
 }
 
 // Field offsets in the baked archetype table. Must match params.hpp.
-const ARCH_FIELDS = 16; // bodyCpt, leadingCpt, headerCpt, footerCpt, paginates, typicalRows, 4 wPt, 4 hPt
+const ARCH_FIELDS = 14; // bodyCpt, leadingCpt, headerCpt, footerCpt, paginates, typicalRows, 4 wPt, 4 hPt
 
 function archGet(idx, field) {
   return archetypes().table[idx * ARCH_FIELDS + field];
@@ -158,7 +158,7 @@ export function space_paginate(scratch, inLen) {
   const shapeName = ['FULL', 'HALF', 'QUARTER', 'STRIP'][shapeClass];
   const archetype = archetypes().docs.archetypes[ARCHETYPE_IDS[archIdx]];
   const hCpt = archGet(archIdx, 6 + 4 + shapeClass); // 0-based shapeH field
-  if (hCpt <= 0n) return E_BAD_ARGUMENT;
+  if (typeof hCpt !== "bigint" || hCpt <= 0n) return E_BAD_ARGUMENT;
   const leadingCpt = archGet(archIdx, 1);
   const headerCpt = archGet(archIdx, 2);
   const footerCpt = archGet(archIdx, 3);
