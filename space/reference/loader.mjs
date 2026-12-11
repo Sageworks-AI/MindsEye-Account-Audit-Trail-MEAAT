@@ -90,8 +90,11 @@ export function validateDocuments(raw) {
       };
     }
     // Reject if margins exceed the smallest declared shape page — the page
-    // would have no drawing area.
+    // would have no drawing area. STRIP is exempt: it is a one-line summary
+    // band under the pages, not a printed page, so paper margins never
+    // apply to it.
     for (const [shape, dims] of Object.entries(shapeDimensions)) {
+      if (shape === 'STRIP') continue;
       if (m.top + m.bottom >= dims.hPt) {
         throw new Error(`${label}: margins exceed ${shape} height`);
       }
