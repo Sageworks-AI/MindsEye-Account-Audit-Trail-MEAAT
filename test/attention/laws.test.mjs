@@ -2,6 +2,7 @@
 // Tests target the state machine's observable behaviour (state hash, ring
 // ids, actor levels) rather than internal fields, so the S8 C++ port can be
 // verified against the same assertions.
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import {
@@ -328,21 +329,23 @@ test('T1–T4: the shipped default table validates', () => {
 });
 
 test('T1: opacity increasing with level is rejected', () => {
-  const raw = JSON.parse(JSON.stringify(require('node:fs').readFileSync(
+  const raw = JSON.parse((readFileSync(
     new URL('../../attention/dist/levels.json', import.meta.url), 'utf8')));
-  raw.themes.light.table[1].opacity = 1100;
+  // Level 0 is capped at 1000, so make level 1 brighter than a lowered level 0.
+  raw.themes.light.table[0].opacity = 800;
+  raw.themes.light.table[1].opacity = 900;
   assert.throws(() => validateLevels(raw), /T1.*opacity/);
 });
 
 test('T2: opacity step < 100 is rejected', () => {
-  const raw = JSON.parse(JSON.stringify(require('node:fs').readFileSync(
+  const raw = JSON.parse((readFileSync(
     new URL('../../attention/dist/levels.json', import.meta.url), 'utf8')));
   raw.themes.light.table[1].opacity = 950; // step from 1000 is 50 < 100
   assert.throws(() => validateLevels(raw), /T2.*opacity/);
 });
 
 test('T3: contrast below floor is rejected (light, level 2, prefer-high)', () => {
-  const raw = JSON.parse(JSON.stringify(require('node:fs').readFileSync(
+  const raw = JSON.parse((readFileSync(
     new URL('../../attention/dist/levels.json', import.meta.url), 'utf8')));
   // Reduce level 2 opacity to something that passes T2 (step from 880 is
   // >= 100) but fails the 4500 floor under prefers-contrast: more.
@@ -352,7 +355,7 @@ test('T3: contrast below floor is rejected (light, level 2, prefer-high)', () =>
 });
 
 test('T4: extra geometry field on a level is rejected', () => {
-  const raw = JSON.parse(JSON.stringify(require('node:fs').readFileSync(
+  const raw = JSON.parse((readFileSync(
     new URL('../../attention/dist/levels.json', import.meta.url), 'utf8')));
   raw.themes.light.table[0].width = 200;
   assert.throws(() => validateLevels(raw), /not allowed \(T4\)/);
@@ -360,7 +363,7 @@ test('T4: extra geometry field on a level is rejected', () => {
 
 test('T3: default level table passes every contrast floor including prefers-contrast: more', () => {
   const strict = validateLevels(
-    JSON.parse(require('node:fs').readFileSync(
+    JSON.parse(readFileSync(
       new URL('../../attention/dist/levels.json', import.meta.url), 'utf8')),
     { prefersContrastMore: true });
   for (const theme of ['light', 'dark']) {
