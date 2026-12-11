@@ -63,7 +63,7 @@ test('parity: validate — canonical tables match', { skip: !wasm && 'no wasm bu
   runBoth('att_validate', input);
 });
 
-test('parity: step — 50 random scenarios', { skip: !wasm && 'no wasm built' }, () => {
+test('parity: step — 50 random scenarios', { skip: !wasm && 'no wasm built' }, async () => {
   const rng = prng(0xBEEF);
   // Build random states via the twin, then run one event through each side.
   for (let t = 0; t < 50; t++) {
