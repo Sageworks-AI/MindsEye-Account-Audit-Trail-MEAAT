@@ -5,6 +5,11 @@ import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { validateRequest } from '../resolve/request.mjs';
 import { plan } from '../resolve/plan.mjs';
+import { CardStore } from '../store/cardStore.mjs';
+
+// plan() takes its cache-key function from the caller (the server passes
+// CardStore.cacheKey), so the tests pass the same one.
+const cacheKey = CardStore.cacheKey;
 import { buildDemoLedger } from './fixtures/ledger.mjs';
 
 const HEAD = Object.freeze({ seq: 7, hash: 'a'.repeat(64) });
@@ -77,7 +82,7 @@ test('plan: returns a cacheKey, rect, and tier per card', () => {
     ],
     period: { from: '2026-01-01', to: '2026-03-31' },
     mode: 'read',
-  }, { w: 1280, h: 720 }, { head });
+  }, { w: 1280, h: 720 }, { cacheKey, head });
   assert.ok(!p.error, p.error);
   assert.equal(p.cards.length, 2);
   for (const c of p.cards) {
@@ -94,8 +99,8 @@ test('plan: cacheKey changes when head changes', () => {
     period: { from: '2026-01-01', to: '2026-03-31' },
     mode: 'read',
   };
-  const p1 = plan(base, { w: 1280, h: 720 }, { head: HEAD });
-  const p2 = plan(base, { w: 1280, h: 720 }, { head: { seq: 8, hash: 'b'.repeat(64) } });
+  const p1 = plan(base, { w: 1280, h: 720 }, { cacheKey, head: HEAD });
+  const p2 = plan(base, { w: 1280, h: 720 }, { cacheKey, head: { seq: 8, hash: 'b'.repeat(64) } });
   assert.notEqual(p1.cards[0].cacheKey, p2.cards[0].cacheKey);
 });
 
@@ -103,12 +108,12 @@ test('plan: viewport too small returns error', () => {
   const p = plan({
     cards: [{ type: 'balance_sheet', params: {} }],
     period: { from: '2026-01-01', to: '2026-03-31' },
-  }, { w: 100, h: 100 }, { head: HEAD });
+  }, { w: 100, h: 100 }, { cacheKey, head: HEAD });
   assert.match(p.error, /too small/);
 });
 
 test('plan: empty cards returns empty plan', () => {
-  const p = plan({ cards: [], period: {}, mode: 'read' }, { w: 1280, h: 720 }, { head: HEAD });
+  const p = plan({ cards: [], period: {}, mode: 'read' }, { w: 1280, h: 720 }, { cacheKey, head: HEAD });
   assert.ok(!p.error);
   assert.equal(p.cards.length, 0);
 });
