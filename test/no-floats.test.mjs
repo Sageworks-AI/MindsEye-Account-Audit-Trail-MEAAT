@@ -69,7 +69,8 @@ test('no-floats: money.mjs rejects non-integer inputs', () => {
 test('no-floats: money.mjs rejects unsafe-integer operands', () => {
   assert.throws(() => addMinor(Number.MAX_SAFE_INTEGER, 1), /exceeds/);
   assert.throws(() => subMinor(Number.MIN_SAFE_INTEGER, 1), /exceeds|range/);
-  assert.throws(() => negateMinor(Number.MIN_SAFE_INTEGER), /exceeds|range/);
+  // -MIN_SAFE_INTEGER is exactly MAX_SAFE_INTEGER, so it is safe and must not throw.
+  assert.equal(negateMinor(Number.MIN_SAFE_INTEGER), Number.MAX_SAFE_INTEGER);
 });
 
 test('no-floats: money.mjs sums long arrays without float drift', () => {
