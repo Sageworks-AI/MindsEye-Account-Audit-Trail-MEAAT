@@ -217,7 +217,7 @@ export function buildTrailSection({ ledger, view, head }) {
   trail = addNode(trail, makeNode(e4, 0)); // Cash debit 8000
   trail = addNode(trail, makeNode(e4, 1)); // AR credit 8000
   trail = addLink(trail, {
-    from: 'n_3_0', to: 'n_3_1', kind: 'derived', basis: 'same_entry',
+    from: 'n_3_1', to: 'n_3_0', kind: 'derived', basis: 'same_entry',
   });
   trail = addLink(trail, {
     from: 'n_3_0', to: 'n_4_1', kind: 'derived', basis: 'same_account', note: '1100',
