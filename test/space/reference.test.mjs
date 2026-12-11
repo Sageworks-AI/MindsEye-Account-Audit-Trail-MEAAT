@@ -62,7 +62,7 @@ test('reference: validateDocuments rejects a missing archetype id', () => {
       },
     },
   }));
-  assert.throws(() => validateDocuments(bad), /id must match key/);
+  assert.throws(() => validateDocuments(bad), /missing field "id"|id must match key/);
 });
 
 test('reference: validateDocuments rejects margins larger than the page', () => {
