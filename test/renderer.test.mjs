@@ -100,8 +100,8 @@ test('renderer: summary tier omits row codes and standard tier shows them at ful
   const card = buildCard('receipt', l.view(), CARD_PARAMS.receipt);
   const summary = renderCard(card, RECT, 'summary', THEME);
   const full = renderCard(card, RECT, 'full', THEME);
-  assert.ok(!summary.includes('>1000<'), 'summary must not show account codes');
-  assert.ok(full.includes('>1000<'), 'full must show account codes');
+  assert.ok(!summary.includes('>1100<'), 'summary must not show account codes');
+  assert.ok(full.includes('>1100<'), 'full must show account codes');
 });
 
 test('impact: renders with before/delta/after and dimmed untouched rows', () => {
