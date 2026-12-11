@@ -15,7 +15,7 @@
 //
 // Every action returns a new state; nothing mutates. The App component
 // dispatches actions and, when requestId changes, effects call the API.
-import { validateRequest } from '../../resolve/request.mjs';
+import { validateRequest } from '../../../resolve/request.mjs';
 
 export const MODES = Object.freeze(['read', 'input', 'trail']);
 
