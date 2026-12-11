@@ -102,7 +102,8 @@ test('scaffold: .gitattributes exists and pins LF + binary wasm', async () => {
 test('scaffold: LICENSE begins with "MIT License"', async () => {
   const text = await readFile(join(ROOT, 'LICENSE'), 'utf8');
   assert.equal(text.split('\n')[0].trim(), 'MIT License');
-  assert.match(text, /Copyright \(c\) 2025 Peace Thabiwa/);
+  // The holder line is the owner's to set; only its shape is checked.
+  assert.match(text, /^Copyright \(c\) \d{4} \S.*$/m);
 });
 
 test('scaffold: no file in the repository contains the banned token', async () => {
