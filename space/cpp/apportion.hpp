@@ -56,7 +56,7 @@ inline bool apportion(int64_t total, const int64_t* weights, int32_t n, int64_t*
             bool oj_goes_first;
             if (rems[oj] != rems[key]) oj_goes_first = rems[oj] > rems[key];
             else                       oj_goes_first = oj < key;
-            if (!oj_goes_first) break;
+            if (oj_goes_first) break; // order[j] stays ahead of key
             order[j + 1] = order[j];
             --j;
         }
