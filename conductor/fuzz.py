@@ -20,7 +20,7 @@ def _check_laws(state, event, step_index):
         raise AssertionError(
             f'step {step_index}: ring too large ({n}) for {event}')
     ls = _levels(ring)
-    if ls.count(0) != 1:
+    if n >= 1 and ls.count(0) != 1:
         raise AssertionError(
             f'step {step_index}: level 0 count {ls.count(0)} != 1 for {event}')
     if n >= 2 and ls.count(1) != 1:
@@ -32,7 +32,10 @@ def _check_laws(state, event, step_index):
                 f'step {step_index}: input active but BAR not at rank 0 for {event}')
     if state['transfer'] is not None:
         source_id = state['transfer']['sourceId']
-        idx = next((i for i, a in enumerate(ring) if a['id'] == source_id), -1)
+        # M7 is about docRank (M8): BAR does not count, so an input bar at
+        # rank 0 does not push the source past rank 1.
+        docs = [a for a in ring if a['kind'] != 'BAR']
+        idx = next((i for i, a in enumerate(docs) if a['id'] == source_id), -1)
         if idx < 0 or idx > 1:
             raise AssertionError(
                 f'step {step_index}: transfer source {source_id} at rank {idx} for {event}')
