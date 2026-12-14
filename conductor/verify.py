@@ -48,8 +48,11 @@ def verify_main(argv):
 
         problems = []
         tmp_files = sorted(p for p in tmp_path.rglob('*') if p.is_file())
+        # The scratch dir lives inside OUT; skip everything under it, not
+        # only files whose own name starts with "tmp".
         disk_files = sorted(p for p in OUT.rglob('*')
-                            if p.is_file() and not p.name.startswith('tmp'))
+                            if p.is_file() and p != tmp_path
+                            and tmp_path not in p.parents)
         tmp_rel = {str(p.relative_to(tmp_path)).replace('\\', '/'): p for p in tmp_files}
         disk_rel = {str(p.relative_to(OUT)).replace('\\', '/'): p for p in disk_files}
 
