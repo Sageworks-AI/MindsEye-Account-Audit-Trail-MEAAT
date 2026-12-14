@@ -30,7 +30,7 @@ static void test_mul_u64() {
     EXPECT_EQ_INT((std::uint64_t)r.lo, 1ull);
     EXPECT_EQ_INT((std::uint64_t)r.hi, 0xFFFFFFFFFFFFFFFEull);
     r = mul_u64(1ull << 32, 1ull << 32);
-    EXPECT_EQ_INT(r.hi, 0); EXPECT_EQ_INT(r.lo, 1ull << 32 | 0); // (2^32)*(2^32)=2^64 -> hi=1, lo=0
+    // (2^32)*(2^32) = 2^64 -> hi = 1, lo = 0
     EXPECT_EQ_INT((std::uint64_t)r.hi, 1ull);
     EXPECT_EQ_INT((std::uint64_t)r.lo, 0ull);
 }
@@ -44,8 +44,9 @@ static void test_div_128() {
     EXPECT_EQ_INT(ql, 0); EXPECT_EQ_INT(rem, 0);
     // 2^100 / 2 = 2^99 (hi = 2^36, lo = 0)
     div_128_by_64((std::uint64_t)1 << 36, 0, 2, &qh, &ql, &rem);
-    EXPECT_EQ_INT(qh, 0);
-    EXPECT_EQ_INT((std::uint64_t)ql, (std::uint64_t)1 << 35);
+    // 2^99 = 2^35 * 2^64, so the quotient's high word is 2^35 and its low word 0.
+    EXPECT_EQ_INT((std::uint64_t)qh, (std::uint64_t)1 << 35);
+    EXPECT_EQ_INT((std::uint64_t)ql, 0ull);
     EXPECT_EQ_INT(rem, 0);
 }
 
