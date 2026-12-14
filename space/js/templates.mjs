@@ -7,6 +7,11 @@
 // so the focal pane lands in the large slot. n=1 and n=4 ignore weights
 // (single pane or 2x2 grid).
 //
+// Focus rule: the focal pane always takes 600/1000 of the long axis, so the
+// viewport centre is always inside it (L6) with 2, 3 or 4 panes. The other
+// panes share the remaining 400/1000; they show a smaller tier of their
+// paper until they are focused.
+//
 // 3-pane rule (README #22): the focal pane takes 600/1000 of the long axis,
 // the two smalls share the remaining 400/1000 in proportion to their own
 // weights. This matches resolve/layout.mjs's S4-close behaviour exactly; the
@@ -17,11 +22,11 @@ import { apportion } from './apportion.mjs';
 export function chooseTemplate(n) {
   switch (n) {
     case 1: return (w, h) => [{ x: 0n, y: 0n, w, h }];
-    case 2: return (w, h, g, weights) => w >= h
-      ? splitHorizontal(w, h, g, weights)
-      : splitVertical(w, h, g, weights);
+    case 2: return (w, h, g) => w >= h
+      ? splitHorizontal(w, h, g, [600n, 400n])
+      : splitVertical(w, h, g, [600n, 400n]);
     case 3: return (w, h, g, weights) => threePane(w, h, g, weights);
-    case 4: return (w, h, g) => fourPane(w, h, g);
+    case 4: return (w, h, g, weights) => fourPane(w, h, g, weights);
   }
   throw new Error(`no template for n=${n}`);
 }
@@ -73,13 +78,27 @@ function threePane(w, h, g, weights) {
   ];
 }
 
-function fourPane(w, h, g) {
-  const [lw, rw] = apportion(w - g, [1n, 1n]);
-  const [th, bh] = apportion(h - g, [1n, 1n]);
+// Focal pane takes 600/1000 of the long axis; the three smalls stack in the
+// remaining 400/1000, sharing it by their own weights.
+function fourPane(w, h, g, weights) {
+  const ws = defaultWeights(weights, 4);
+  const smalls = [1, 2, 3].map((k) => (ws[k] > 0n ? ws[k] : 1n));
+  if (w >= h) {
+    const [lw, rw] = apportion(w - g, [600n, 400n]);
+    const [h1, h2, h3] = apportion(h - 2n * g, smalls);
+    return [
+      { x: 0n,     y: 0n,               w: lw, h },
+      { x: lw + g, y: 0n,               w: rw, h: h1 },
+      { x: lw + g, y: h1 + g,           w: rw, h: h2 },
+      { x: lw + g, y: h1 + h2 + 2n * g, w: rw, h: h3 },
+    ];
+  }
+  const [th, bh] = apportion(h - g, [600n, 400n]);
+  const [w1, w2, w3] = apportion(w - 2n * g, smalls);
   return [
-    { x: 0n,        y: 0n,       w: lw, h: th },
-    { x: lw + g,    y: 0n,       w: rw, h: th },
-    { x: 0n,        y: th + g,   w: lw, h: bh },
-    { x: lw + g,    y: th + g,   w: rw, h: bh },
+    { x: 0n,               y: 0n,     w, h: th },
+    { x: 0n,               y: th + g, w: w1, h: bh },
+    { x: w1 + g,           y: th + g, w: w2, h: bh },
+    { x: w1 + w2 + 2n * g, y: th + g, w: w3, h: bh },
   ];
 }
