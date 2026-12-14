@@ -1,0 +1,40 @@
+name: Repair file layout
+
+# One-click fix for files that were saved under the wrong name or folder.
+# Run it from the Actions tab (Repair file layout > Run workflow). It moves
+# each file only if the old name still exists, so running it twice is safe,
+# then commits the result to the branch it ran on.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move, rename and delete
+        run: |
+          set -e
+          mv_if() { if [ -e "$1" ]; then mkdir -p "$(dirname "$2")"; git mv -f "$1" "$2"; echo "moved $1 -> $2"; fi; }
+          rm_if() { if [ -e "$1" ]; then git rm -q -f "$1"; echo "deleted $1"; fi; }
+          mv_if conductor/__init__ conductor/__init__.py
+          mv_if conductor/__main__ conductor/__main__.py
+          mv_if conductor/tests/__init__ conductor/tests/__init__.py
+          rm_if conductor/tests/init.py
+          rm_if attention/emit-attention-css.mjs
+          mv_if scripts/emit-attention-css scripts/emit-attention-css.mjs
+          mv_if demo/report.test.mjs test/report.test.mjs
+          rm_if attention/cpp/cstr_emit_id_patch.hpp
+      - name: Commit
+        run: |
+          if git diff --cached --quiet; then
+            echo "Nothing to move: the layout is already right."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Repair file layout: rename conductor files, move report test, drop duplicates"
+          git push
