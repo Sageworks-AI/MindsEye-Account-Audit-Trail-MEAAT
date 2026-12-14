@@ -104,12 +104,15 @@ test('plan: cacheKey changes when head changes', () => {
   assert.notEqual(p1.cards[0].cacheKey, p2.cards[0].cacheKey);
 });
 
-test('plan: viewport too small returns error', () => {
+test('plan: a viewport too small for the page shows the summary tier', () => {
+  // A pane too narrow for its paper at readable size is not rejected: it
+  // shows the summary tier at the minimum body size.
   const p = plan({
     cards: [{ type: 'balance_sheet', params: {} }],
     period: { from: '2026-01-01', to: '2026-03-31' },
   }, { w: 100, h: 100 }, { cacheKey, head: HEAD });
-  assert.match(p.error, /too small/);
+  assert.ok(!p.error, p.error);
+  assert.equal(p.cards[0].tier, 'summary');
 });
 
 test('plan: empty cards returns empty plan', () => {
