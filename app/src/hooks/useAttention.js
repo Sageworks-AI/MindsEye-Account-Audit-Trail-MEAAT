@@ -20,6 +20,11 @@ import {
 } from '../attention/machine-browser.mjs';
 import { LEVELS } from '../attention/levels.mjs';
 import { planFromAttention } from '../../../bridge/attention.mjs';
+import documentsJson from '../../../space/reference/documents.json';
+import { validateDocuments } from '../../../space/reference/schema.mjs';
+
+// Paper archetypes, validated once at load with the same rules the server uses.
+const DOCUMENTS = validateDocuments(documentsJson);
 
 const PT_PER_PX = 75n;
 
@@ -67,5 +72,5 @@ export function planForAttention(state, cardMap, viewportPx) {
     w: BigInt(viewportPx.w) * PT_PER_PX,
     h: BigInt(viewportPx.h) * PT_PER_PX,
   };
-  return planFromAttention(state, cardMap, viewportCpt);
+  return planFromAttention(state, cardMap, viewportCpt, { documents: DOCUMENTS });
 }
