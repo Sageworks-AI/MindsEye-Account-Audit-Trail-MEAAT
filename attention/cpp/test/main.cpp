@@ -25,9 +25,10 @@ static void test_contrast_lut_edges() {
     EXPECT_EQ_INT(LINEAR_LUT[255], 1000000);
     EXPECT_EQ_INT(luminance_ppm(255, 255, 255), 1000000);
     EXPECT_EQ_INT(luminance_ppm(0, 0, 0), 0);
-    // 0.5 grey linearises to about 21404 ppm under the WCAG formula.
+    // Mid grey (128) linearises to about 21.6 percent under the WCAG
+    // formula, i.e. about 215861 ppm (the JS twin gives exactly 215861).
     int32_t lum = luminance_ppm(128, 128, 128);
-    EXPECT_TRUE(lum > 20000 && lum < 22000);
+    EXPECT_TRUE(lum > 210000 && lum < 220000);
 }
 
 static void test_contrast_permille() {
@@ -219,7 +220,7 @@ static att::ParsedEvent evt_open(const char* name, int32_t kind) {
     return e;
 }
 
-static att::ParsedEvent evt_close(const char* name) {
+[[maybe_unused]] static att::ParsedEvent evt_close(const char* name) {
     att::ParsedEvent e;
     for (size_t i = 0; i < sizeof(e); ++i) ((char*)&e)[i] = 0;
     e.type = att::EV_CLOSE;
@@ -265,7 +266,6 @@ static void test_machine_focus_ok() {
 static void test_machine_focus_idempotent() {
     using namespace att;
     State s = make_state_2(); // [B, A]
-    Actor b = make_actor("B", KIND_DOC);
     int32_t rc = step(&s, evt_focus("B", SRC_COMMAND));
     EXPECT_EQ_INT(rc, ATT_ALREADY_FOCUSED);
     EXPECT_EQ_INT(s.history.depth, 0);
