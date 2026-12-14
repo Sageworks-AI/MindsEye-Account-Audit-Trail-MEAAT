@@ -1,0 +1,17 @@
+{
+  "name": "MEAAT engine",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-20-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": { "version": "3.12" }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postAttachCommand": "npm run engine",
+  "forwardPorts": [4000, 5173],
+  "portsAttributes": {
+    "4000": { "label": "MEAAT (server and screen)", "onAutoForward": "openBrowser" },
+    "5173": { "label": "MEAAT dev client (npm run dev)", "onAutoForward": "notify" }
+  },
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] }
+  }
+}
