@@ -173,7 +173,10 @@ def _decode_basic(arr, off):
     hist, off = _decode_history(arr, off)
     lpe = arr[off]
     off += 1
-    return {'ring': ring, 'history': hist, 'lastPointerEpoch': lpe}, off
+    # A snapshot nested in a transfer carries no transfer of its own; the key
+    # is kept as None so it matches the Node CLI's serialized snapshots.
+    return {'ring': ring, 'history': hist, 'lastPointerEpoch': lpe,
+            'transfer': None}, off
 
 
 def _decode_full(arr, off):
@@ -257,7 +260,10 @@ class BridgeBackend:
 
     def __init__(self):
         self.bridge = Bridge()
-        self.levels = self.bridge.levels()
+        self._levels = self.bridge.levels()
+
+    def levels(self):
+        return self._levels
 
     def step(self, state, event):
         return self.bridge.step(state, event)
@@ -313,7 +319,12 @@ class NativeBackend:
         code = self._scratch[base + 1]
         out_state_len = self._scratch[base + 2]
         state_arr = self._read_scratch(base + 3, out_state_len)
-        new_state, _ = decode_state(state_arr)
+        # A rejected step (negative code) leaves the state unchanged and the
+        # native ABI sends no state back; reuse the input, as the JS twin does.
+        if out_state_len == 0:
+            new_state = json.loads(json.dumps(state))
+        else:
+            new_state, _ = decode_state(state_arr)
         frame_off = base + 3 + out_state_len
         frame_len = self._scratch[frame_off]
         frame_arr = self._read_scratch(frame_off + 1, frame_len)
