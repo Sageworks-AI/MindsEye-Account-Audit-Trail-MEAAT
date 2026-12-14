@@ -31,11 +31,16 @@ test('layout: 2 cards at tall viewport split vertically', () => {
   assert.equal(r.rects[1].w, 720);
 });
 
-test('layout: 2 cards with weights [1, 3] split proportionally', () => {
+test('layout: 2 cards give the focal card 600/1000, whatever the weights', () => {
+  // Focus rule: the focused paper is the main view; the other shows a
+  // smaller tier until it is focused. Weights only share the small side.
+  // The heavier card (index 1) is the focus, so it gets the large share.
   const r = solve([{}, {}], VP, { weights: [1, 3] });
   const totalW = VP.w - DEFAULT_GUTTER;
-  assert.equal(r.rects[0].w, Math.floor(totalW / 4));
-  assert.equal(r.rects[1].w, totalW - Math.floor(totalW / 4));
+  const focal = r.rects[1];
+  assert.equal(r.rects[0].w + r.rects[1].w, totalW);
+  assert.equal(focal.w, Math.round(totalW * 0.6));
+  assert.ok(focal.x <= VP.w / 2 && VP.w / 2 <= focal.x + focal.w, 'centre lies in the focal card');
 });
 
 test('layout: 3 cards give one large plus two stacked (wide)', () => {
@@ -54,16 +59,14 @@ test('layout: 3 cards with focal weight keeps the focal card large', () => {
   assert.ok(r.rects[1].h > r.rects[0].h);
 });
 
-test('layout: 4 cards form a 2x2 grid with gutters', () => {
+test('layout: 4 cards give one large focal card plus three stacked', () => {
   const r = solve([{}, {}, {}, {}], VP);
   assert.equal(r.rects.length, 4);
-  assert.equal(r.rects[0].y, 0);
-  assert.equal(r.rects[1].y, 0);
-  assert.equal(r.rects[2].y, r.rects[0].h + DEFAULT_GUTTER);
-  assert.equal(r.rects[3].y, r.rects[0].h + DEFAULT_GUTTER);
   assert.equal(r.rects[0].x, 0);
-  assert.equal(r.rects[2].x, 0);
-  assert.equal(r.rects[1].x, r.rects[0].w + DEFAULT_GUTTER);
+  assert.equal(r.rects[0].h, VP.h);
+  assert.ok(r.rects[0].w > r.rects[1].w);
+  for (const k of [1, 2, 3]) assert.equal(r.rects[k].x, r.rects[0].w + DEFAULT_GUTTER);
+  assert.equal(r.rects[1].h + r.rects[2].h + r.rects[3].h + 2 * DEFAULT_GUTTER, VP.h);
 });
 
 test('layout: 5 cards are rejected', () => {
