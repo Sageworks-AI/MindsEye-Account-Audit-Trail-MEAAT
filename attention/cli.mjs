@@ -40,8 +40,15 @@ function serializeSnapshot(snap) {
   return {
     ring: serializeRing(snap.ring),
     history: snap.history.map(serializeRing),
+    // An input snapshot taken while a transfer is armed keeps that transfer,
+    // including its own snapshot, so cancelling the input and then the
+    // transfer restores the exact state (Law M5).
     transfer: snap.transfer
-      ? { sourceId: snap.transfer.sourceId, payloadKind: snap.transfer.payloadKind }
+      ? {
+          sourceId: snap.transfer.sourceId,
+          payloadKind: snap.transfer.payloadKind,
+          ...(snap.transfer.snapshot ? { snapshot: serializeSnapshot(snap.transfer.snapshot) } : {}),
+        }
       : null,
     lastPointerEpoch: snap.lastPointerEpoch,
   };
@@ -81,7 +88,11 @@ function deserializeSnapshot(snap) {
     history: Object.freeze((snap.history || []).map((ring) => Object.freeze(ring.map(
       (a) => Object.freeze({ id: a.id, kind: a.kind }))))),
     transfer: snap.transfer
-      ? Object.freeze({ sourceId: snap.transfer.sourceId, payloadKind: snap.transfer.payloadKind })
+      ? Object.freeze({
+          sourceId: snap.transfer.sourceId,
+          payloadKind: snap.transfer.payloadKind,
+          ...(snap.transfer.snapshot ? { snapshot: deserializeSnapshot(snap.transfer.snapshot) } : {}),
+        })
       : null,
     lastPointerEpoch: snap.lastPointerEpoch || 0,
   });
