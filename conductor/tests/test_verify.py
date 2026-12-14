@@ -27,6 +27,7 @@ REQUIRED = [
     'attention/cpp',
     'attention/js',
     'attention/index.mjs',
+    'attention/emitCss.mjs',
     'scripts/emit-attention-css.mjs',
     'conductor',
 ]
