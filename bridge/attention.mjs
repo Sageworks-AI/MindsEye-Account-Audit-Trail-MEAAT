@@ -1,9 +1,11 @@
 // Maps an attention state to a space-solver pane request and returns the
 // combined layout plan. This is the second bridge file (the first is
 // bridge/measure.mjs) and it obeys the same discipline: it imports only
-// ./schema.mjs (which re-exports core/schema.mjs), ../space/index.mjs, and
-// ../core/schema.mjs (the sole file bridge/ may import directly from core;
-// enforced by scripts/check-boundaries.mjs).
+// browser-safe modules of space/ and attention/ (never their index.mjs,
+// which read files with node:fs) and ../core/schema.mjs (the sole file
+// bridge/ may import directly from core; enforced by
+// scripts/check-boundaries.mjs). This file runs in the browser, so the
+// paper archetypes come in as opts.documents (validated documents.json).
 //
 // The input is (state, cardMap, viewportCpt, opts). `cardMap` maps an actor
 // id (which the client uses for its pane identity) to the card spec that
@@ -16,8 +18,8 @@
 //
 // Deliberately does NOT call view/: the renderer is invoked by the caller
 // (PagesLayer). This module is pure geometry + attention introspection.
-import { docsInOrder } from '../attention/index.mjs';
-import { solve, loadDocuments, DEFAULT_GUTTER_CPT, MIN_BODY_CPT } from '../space/index.mjs';
+import { docsInOrder } from '../attention/js/ring.mjs';
+import { solve, DEFAULT_GUTTER_CPT, MIN_BODY_CPT } from '../space/js/solve.mjs';
 import { MAX_ENTRY_LINES } from '../core/schema.mjs';
 
 // Same archetype map as bridge/measure.mjs. Kept here as its own constant
@@ -92,7 +94,12 @@ export function planFromAttention(state, cardMap, viewportCpt, opts = {}) {
       claim: { rowsUpperBound: rowsUpper },
     });
   }
-  const docs_ = loadDocuments();
+  // Validated documents.json: the client imports the JSON and validates it
+  // with space/reference/schema.mjs; Node callers pass loadDocuments().
+  const docs_ = opts.documents;
+  if (!docs_ || !docs_.archetypes) {
+    return { error: 'planFromAttention: opts.documents (validated documents.json) required' };
+  }
   const result = solve(viewportCpt, panes, {
     archetypes: docs_.archetypes,
     gutter: opts.gutter !== undefined ? opts.gutter : DEFAULT_GUTTER_CPT,
