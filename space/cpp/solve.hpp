@@ -71,7 +71,16 @@ inline int32_t pick_shape(const Archetype& arch, Rect rect, int64_t minBody,
             return 0;
         }
     }
-    return -6;
+    // No page shape fits at readable size: like the JS twin, the pane shows
+    // its paper's summary tier instead, as a STRIP set at exactly the
+    // minimum body size (never scaled below it, so L4 still holds).
+    // Return 1 so the caller knows the pane is summary-only.
+    Rational one;
+    if (!make_rational(1, 1, &one)) return -2;
+    *shapeClassOut = 3;  // STRIP
+    *scaleOut = one;
+    *effectiveBodyOut = minBody;
+    return 1;
 }
 
 inline int32_t solve_panes(
@@ -82,9 +91,10 @@ inline int32_t solve_panes(
     int32_t* focalOrigIdx) {
     if (!in || !panesOut || !nOut || !focalOrigIdx) return -2;
     if (viewportW <= 0 || viewportH <= 0 || nIn < 0 || gutter < 0) return -2;
+    *nOut = 0;  // fresh output every call, like the JS twin
 
     int32_t geomCount = 0;
-    int32_t geomOrigIdx[4];
+    int32_t geomOrigIdx[4] = {0, 0, 0, 0};
     for (int32_t i = 0; i < nIn && geomCount < 4; ++i) {
         if (in[i].isBar) continue;
         if (in[i].archetypeIdx < 0 || in[i].archetypeIdx >= ARCHETYPE_COUNT) return -2;
@@ -99,8 +109,8 @@ inline int32_t solve_panes(
     }
     *focalOrigIdx = geomOrigIdx[focalPos];
 
-    SolvePaneInput ordered[4];
-    int32_t orderedOrig[4];
+    SolvePaneInput ordered[4] = {};
+    int32_t orderedOrig[4] = {0, 0, 0, 0};
     for (int32_t g = 0; g < geomCount; ++g) {
         int32_t src = (g + focalPos) % geomCount;
         ordered[g] = in[geomOrigIdx[src]];
@@ -108,7 +118,7 @@ inline int32_t solve_panes(
     }
 
     // S6: extract per-pane weights in template order.
-    int64_t orderedWeights[4];
+    int64_t orderedWeights[4] = {1, 1, 1, 1};
     for (int32_t g = 0; g < geomCount; ++g) {
         orderedWeights[g] = ordered[g].weight > 0 ? ordered[g].weight : 1;
     }
@@ -143,9 +153,10 @@ inline int32_t solve_panes(
         Rational scale{1, 1};
         int64_t effectiveBody = 0;
         int32_t rc = pick_shape(arch, rect, minBodyCpt, &shapeClass, &scale, &effectiveBody);
-        if (rc != 0) return rc;
+        if (rc < 0) return rc;
+        const bool summaryOnly = (rc == 1);
 
-        int32_t tier = pick_tier(rect.w, rect.h);
+        int32_t tier = summaryOnly ? 0 : pick_tier(rect.w, rect.h);
 
         int64_t rows = pin.rowsUpper;
         if (rows <= 0) rows = arch.typicalRows;
@@ -154,10 +165,17 @@ inline int32_t solve_panes(
 
         Page localPages[MAX_PAGES_PER_PANE];
         int32_t nPages = 0, perPage = 0;
-        int32_t prc = paginate(rowsInt, arch.leadingCpt, arch.headerCpt, arch.footerCpt,
-                               arch.shapeH[shapeClass], arch.paginates != 0,
-                               localPages, MAX_PAGES_PER_PANE, &nPages, &perPage);
-        if (prc != 0) return -8;
+        if (summaryOnly) {
+            // A summary-only pane is one block of totals, not pages: it holds
+            // all its rows in a single span (row counts still sum, L11).
+            localPages[0] = Page{0, rowsInt};
+            nPages = 1;
+        } else {
+            int32_t prc = paginate(rowsInt, arch.leadingCpt, arch.headerCpt, arch.footerCpt,
+                                   arch.shapeH[shapeClass], arch.paginates != 0,
+                                   localPages, MAX_PAGES_PER_PANE, &nPages, &perPage);
+            if (prc != 0) return -8;
+        }
 
         int32_t orig = orderedOrig[g];
         int32_t slot = -1;
