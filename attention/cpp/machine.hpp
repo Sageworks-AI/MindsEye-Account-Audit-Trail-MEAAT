@@ -77,6 +77,26 @@ inline void restore_basic_snapshot(State* s, const BasicSnapshot& snap) {
     zero_transfer(&s->transfer);
 }
 
+// Move the actor at `from` to index `to`, shifting the ones between.
+inline void move_actor(Ring* r, int32_t from, int32_t to) {
+    if (from == to) return;
+    Actor a = r->actors[from];
+    if (from < to) { for (int32_t i = from; i < to; ++i) r->actors[i] = r->actors[i + 1]; }
+    else           { for (int32_t i = from; i > to; --i) r->actors[i] = r->actors[i - 1]; }
+    r->actors[to] = a;
+}
+
+// M7 Pin: while a transfer is armed, put its source right behind `target`
+// so the source never drops past docRank 1. Mirrors the JS twin.
+inline void pin_source_behind(Ring* r, const State& s, int32_t targetCpLen, const int32_t* targetCp) {
+    if (!s.transfer.active) return;
+    if (id_eq(s.transfer.source, targetCpLen, targetCp)) return;
+    int32_t t = rank_of(*r, targetCpLen, targetCp);
+    int32_t src = rank_of(*r, s.transfer.source.cpLen, s.transfer.source.cp);
+    if (t < 0 || src < 0 || src == t + 1) return;
+    move_actor(r, src, src > t ? t + 1 : t);
+}
+
 inline void capture_basic_snapshot(const State& s, BasicSnapshot* snap) {
     snap->ring = s.ring;
     snap->history = s.history;
@@ -140,7 +160,9 @@ inline int32_t step(State* s, const ParsedEvent& evt) {
             bool ok = s->input.active
                 ? insert_at_one(&s->ring, evt.openActor)
                 : insert_at_front(&s->ring, evt.openActor);
-            return ok ? ATT_OK : ATT_RING_FULL;
+            if (!ok) return ATT_RING_FULL;
+            pin_source_behind(&s->ring, *s, evt.openActor.cpLen, evt.openActor.cp);
+            return ATT_OK;
         }
         case EV_CLOSE: {
             int32_t idx = rank_of(s->ring, evt.cpLen, evt.cp);
@@ -148,7 +170,18 @@ inline int32_t step(State* s, const ParsedEvent& evt) {
             if (s->ring.actors[idx].kind == KIND_BAR) return ATT_BAD_ACTOR;
             if (s->transfer.active &&
                 id_eq(s->transfer.source, evt.cpLen, evt.cp)) {
+                // Closing the source cancels the transfer but not an active
+                // input: keep the input and BAR at rank 0 (M6), as the JS twin does.
+                const bool hadInput = s->input.active != 0;
+                const auto savedInput = s->input;
+                const Actor bar = s->ring.actors[0];
                 restore_basic_snapshot(s, s->transfer.snap);
+                if (hadInput) {
+                    s->input = savedInput;
+                    if (!find_by_id(s->ring, 3, (const int32_t[]){ 'B', 'A', 'R' })) {
+                        if (!insert_at_front(&s->ring, bar)) return ATT_RING_FULL;
+                    }
+                }
                 idx = rank_of(s->ring, evt.cpLen, evt.cp);
                 if (idx < 0) return ATT_BAD_ACTOR;
             }
@@ -171,6 +204,7 @@ inline int32_t step(State* s, const ParsedEvent& evt) {
                 if (!ring_after_input_focus(&newRing, s->ring, evt.cpLen, evt.cp)) {
                     return ATT_NOOP;
                 }
+                pin_source_behind(&newRing, *s, evt.cpLen, evt.cp);
                 history_push(&s->history, s->ring);
                 s->ring = newRing;
                 s->lastPointerEpoch = newEpoch;
