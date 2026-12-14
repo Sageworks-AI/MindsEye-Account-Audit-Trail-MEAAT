@@ -82,6 +82,15 @@ export function step(state, rawEvent) {
           newRing = insertAtFront(state.ring, event.actor);
         }
       } catch { return err(state, RING_FULL, event); }
+      // M7 Pin: while a transfer is armed the source keeps docRank 0 or 1.
+      // The new pane takes the front and the source sits right behind it.
+      if (state.transfer) {
+        const src = state.transfer.sourceId;
+        const without = newRing.filter((a) => a.id !== src);
+        const source = newRing.find((a) => a.id === src);
+        const at = without.findIndex((a) => a.id === event.actor.id) + 1;
+        newRing = Object.freeze([...without.slice(0, at), source, ...without.slice(at)]);
+      }
       return ok(Object.freeze({ ...state, ring: newRing }), event);
     }
     case 'CLOSE': {
@@ -89,9 +98,14 @@ export function step(state, rawEvent) {
       if (!target || target.kind === 'BAR') return err(state, BAD_ACTOR, event);
       let workingState = state;
       if (state.transfer && state.transfer.sourceId === event.id) {
+        // Closing the source cancels the transfer. If input is active, the
+        // restored ring keeps BAR at rank 0 (M6): the snapshot predates it.
+        const restored = state.transfer.snapshot.ring;
         workingState = {
           ...state,
-          ring: state.transfer.snapshot.ring,
+          ring: state.input && !findById(restored, 'BAR')
+            ? Object.freeze([state.ring[0], ...restored])
+            : restored,
           history: state.transfer.snapshot.history,
           transfer: null,
           lastPointerEpoch: state.transfer.snapshot.lastPointerEpoch,
@@ -111,8 +125,16 @@ export function step(state, rawEvent) {
       const newEpoch = event.source === 'pointer' ? event.pointerEpoch : state.lastPointerEpoch;
 
       if (state.input) {
-        const newRing = ringAfterInputFocus(state.ring, event.id);
+        let newRing = ringAfterInputFocus(state.ring, event.id);
         if (newRing === null) return noop(state, event);
+        // Input and transfer together: BAR, then the target, then the source
+        // (M6 keeps BAR first, M7/M13 keep the source at docRank 1).
+        if (state.transfer && event.id !== state.transfer.sourceId) {
+          const src = state.transfer.sourceId;
+          const [bar, target, ...rest] = newRing;
+          const source = rest.find((a) => a.id === src);
+          if (source) newRing = Object.freeze([bar, target, source, ...rest.filter((a) => a.id !== src)]);
+        }
         const newHistory = pushHistory(state.history, state.ring);
         return ok(Object.freeze({ ...state, ring: newRing, history: newHistory,
                                   lastPointerEpoch: newEpoch }), event);
