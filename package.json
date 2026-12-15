@@ -32,7 +32,9 @@
     "test:conductor": "node scripts/conduct.mjs test",
     "taxi:week": "node sim/taxi/run.mjs week",
     "taxi:verify": "node sim/taxi/run.mjs verify",
-    "taxi:run": "node sim/taxi/run.mjs run --forever"
+    "taxi:run": "node sim/taxi/run.mjs run --forever",
+    "system:run": "node scripts/system-run.mjs",
+    "site": "node scripts/build-site.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
