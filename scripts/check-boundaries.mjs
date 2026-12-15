@@ -47,6 +47,9 @@ const AREA_RULES = [
                                    'space', 'attention', 'bridge'], bare: [] }],
   ['demo',              { paths: ['core', 'store', 'sequencer', 'resolve', 'view',
                                    'space', 'attention', 'bridge'], bare: [] }],
+  // Simulations built on the engine: may use the ledger core and the
+  // journal store, nothing that draws or decides layout.
+  ['sim',               { paths: ['core', 'store'], bare: [] }],
   ['test',              'ANY'],
   ['scripts',           'ANY'],
 ];

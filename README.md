@@ -127,6 +127,24 @@ Server options: `--port N`, `--host H` (default `127.0.0.1`), `--data DIR`
 (default `./data` or `$DATA_DIR`), `--production`. `npm start` implies
 `--production`.
 
+## Deployment
+
+`.github/workflows/deploy.yml` shows the system running and deploys a static HTML site to GitHub Pages:
+
+1. **Engine check.** Every check on one board; a failing required check stops the run.
+2. **Client build.** `npm run build`.
+3. **System run.** `npm run system:run` boots the production server on a fresh journal, seeds it, serves the client, queries the API (all card checks must pass), verifies the hash chain, restarts on the same journal (the head hash must survive), and runs the Gaborone taxi simulation (`sim/taxi`) in perpetual mode, including a resume.
+4. **Site.** `npm run site` builds `site/`: the engine board, taxi week 1 (time blocks and statements), the taxi business run on for 12 weeks, the system-run transcript, and the demo report. Pages are self-contained (inline CSS, no network) and use relative links.
+5. **Deploy.** From `main` only, to GitHub Pages. On other branches the site is attached to the run as the `github-pages` artifact.
+
+One-time setup: **Settings > Pages > Build and deployment > Source: GitHub Actions**.
+
+To build the same site locally:
+
+```
+npm run build && npm run system:run && npm run site
+```
+
 ## Report contents
 
 `out/report.html` is a single self-contained file (inline SVG, inline CSS,

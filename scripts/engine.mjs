@@ -38,6 +38,7 @@ const CHECKS = [
   ['Client build', node, ['node_modules/vite/bin/vite.js', 'build', '--config', 'app/vite.config.js'], true,
     () => existsSync(join(ROOT, 'node_modules/vite')) || 'run npm install first'],
   ['Demo cards', node, ['demo/demo.ledger.mjs'], true],
+  ['Taxi simulation (BWP)', node, ['sim/taxi/run.mjs', 'verify'], true],
   ['C++ space twin', node, ['scripts/test-cpp.mjs'], false, () => has('cmake') || 'cmake not installed'],
   ['C++ attention twin', node, ['scripts/test-cpp-attention.mjs'], false, () => has('cmake') || 'cmake not installed'],
 ];

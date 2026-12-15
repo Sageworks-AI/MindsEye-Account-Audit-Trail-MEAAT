@@ -1,0 +1,2121 @@
+{
+  "seed": "meaat-taxi-gaborone",
+  "from": "2027-01-04",
+  "to": "2027-01-10",
+  "days": [
+    {
+      "date": "2027-01-04",
+      "weekday": "Mon",
+      "wd": 1,
+      "holiday": false,
+      "payday": false,
+      "factor": 10,
+      "blocks": [
+        {
+          "block": "B1",
+          "label": "Morning peak",
+          "start": "05:30",
+          "end": "08:30",
+          "demand": 100,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R3",
+              "trips": 8,
+              "pax": 29,
+              "mobilePax": 10,
+              "specials": [
+                {
+                  "to": "PHAK",
+                  "km": 14,
+                  "fare": 10500,
+                  "mobile": false
+                }
+              ],
+              "km": 55,
+              "sharedFares": 29000,
+              "specialFares": 10500,
+              "takings": 39500,
+              "cash": 29500,
+              "mobile": 10000
+            },
+            {
+              "taxi": "T2",
+              "route": "R2",
+              "trips": 7,
+              "pax": 26,
+              "mobilePax": 7,
+              "specials": [],
+              "km": 52,
+              "sharedFares": 26000,
+              "specialFares": 0,
+              "takings": 26000,
+              "cash": 19000,
+              "mobile": 7000
+            },
+            {
+              "taxi": "T3",
+              "route": "R5",
+              "trips": 6,
+              "pax": 21,
+              "mobilePax": 8,
+              "specials": [],
+              "km": 57,
+              "sharedFares": 21000,
+              "specialFares": 0,
+              "takings": 21000,
+              "cash": 13000,
+              "mobile": 8000
+            }
+          ]
+        },
+        {
+          "block": "B2",
+          "label": "Mid-morning",
+          "start": "08:30",
+          "end": "12:00",
+          "demand": 50,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R1",
+              "trips": 3,
+              "pax": 7,
+              "mobilePax": 2,
+              "specials": [],
+              "km": 15,
+              "sharedFares": 7000,
+              "specialFares": 0,
+              "takings": 7000,
+              "cash": 5000,
+              "mobile": 2000
+            },
+            {
+              "taxi": "T2",
+              "route": "R2",
+              "trips": 5,
+              "pax": 13,
+              "mobilePax": 0,
+              "specials": [],
+              "km": 38,
+              "sharedFares": 13000,
+              "specialFares": 0,
+              "takings": 13000,
+              "cash": 13000,
+              "mobile": 0
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 5,
+              "pax": 12,
+              "mobilePax": 5,
+              "specials": [
+                {
+                  "to": "AIR",
+                  "km": 15,
+                  "fare": 11000,
+                  "mobile": true
+                }
+              ],
+              "km": 93,
+              "sharedFares": 12000,
+              "specialFares": 11000,
+              "takings": 23000,
+              "cash": 7000,
+              "mobile": 16000
+            }
+          ]
+        },
+        {
+          "block": "B3",
+          "label": "Afternoon",
+          "start": "12:00",
+          "end": "15:00",
+          "demand": 60,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R1",
+              "trips": 5,
+              "pax": 17,
+              "mobilePax": 5,
+              "specials": [],
+              "km": 23,
+              "sharedFares": 17000,
+              "specialFares": 0,
+              "takings": 17000,
+              "cash": 12000,
+              "mobile": 5000
+            },
+            {
+              "taxi": "T2",
+              "route": "R2",
+              "trips": 5,
+              "pax": 14,
+              "mobilePax": 2,
+              "specials": [],
+              "km": 38,
+              "sharedFares": 14000,
+              "specialFares": 0,
+              "takings": 14000,
+              "cash": 12000,
+              "mobile": 2000
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 6,
+              "pax": 24,
+              "mobilePax": 5,
+              "specials": [],
+              "km": 75,
+              "sharedFares": 24000,
+              "specialFares": 0,
+              "takings": 24000,
+              "cash": 19000,
+              "mobile": 5000
+            }
+          ]
+        },
+        {
+          "block": "B4",
+          "label": "Evening peak",
+          "start": "15:00",
+          "end": "18:30",
+          "demand": 100,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R3",
+              "trips": 7,
+              "pax": 25,
+              "mobilePax": 7,
+              "specials": [],
+              "km": 24,
+              "sharedFares": 25000,
+              "specialFares": 0,
+              "takings": 25000,
+              "cash": 18000,
+              "mobile": 7000
+            },
+            {
+              "taxi": "T2",
+              "route": "R4",
+              "trips": 8,
+              "pax": 29,
+              "mobilePax": 9,
+              "specials": [
+                {
+                  "to": "RIVER",
+                  "km": 6,
+                  "fare": 6000,
+                  "mobile": true
+                }
+              ],
+              "km": 63,
+              "sharedFares": 29000,
+              "specialFares": 6000,
+              "takings": 35000,
+              "cash": 20000,
+              "mobile": 15000
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 6,
+              "pax": 23,
+              "mobilePax": 5,
+              "specials": [
+                {
+                  "to": "RIVER",
+                  "km": 6,
+                  "fare": 6000,
+                  "mobile": true
+                }
+              ],
+              "km": 87,
+              "sharedFares": 23000,
+              "specialFares": 6000,
+              "takings": 29000,
+              "cash": 18000,
+              "mobile": 11000
+            }
+          ]
+        },
+        {
+          "block": "B5",
+          "label": "Night",
+          "start": "18:30",
+          "end": "22:00",
+          "demand": 40,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R3",
+              "trips": 2,
+              "pax": 3,
+              "mobilePax": 1,
+              "specials": [
+                {
+                  "to": "BLK8",
+                  "km": 10,
+                  "fare": 8000,
+                  "mobile": true
+                }
+              ],
+              "km": 29,
+              "sharedFares": 3000,
+              "specialFares": 8000,
+              "takings": 11000,
+              "cash": 2000,
+              "mobile": 9000
+            },
+            {
+              "taxi": "T2",
+              "route": "R2",
+              "trips": 4,
+              "pax": 7,
+              "mobilePax": 1,
+              "specials": [],
+              "km": 31,
+              "sharedFares": 7000,
+              "specialFares": 0,
+              "takings": 7000,
+              "cash": 6000,
+              "mobile": 1000
+            },
+            {
+              "taxi": "T3",
+              "route": "R5",
+              "trips": 4,
+              "pax": 10,
+              "mobilePax": 2,
+              "specials": [
+                {
+                  "to": "RIVER",
+                  "km": 6,
+                  "fare": 6000,
+                  "mobile": true
+                }
+              ],
+              "km": 51,
+              "sharedFares": 10000,
+              "specialFares": 6000,
+              "takings": 16000,
+              "cash": 8000,
+              "mobile": 8000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "weekday": "Tue",
+      "wd": 2,
+      "holiday": false,
+      "payday": false,
+      "factor": 9,
+      "blocks": [
+        {
+          "block": "B1",
+          "label": "Morning peak",
+          "start": "05:30",
+          "end": "08:30",
+          "demand": 90,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R1",
+              "trips": 7,
+              "pax": 25,
+              "mobilePax": 4,
+              "specials": [],
+              "km": 31,
+              "sharedFares": 25000,
+              "specialFares": 0,
+              "takings": 25000,
+              "cash": 21000,
+              "mobile": 4000
+            },
+            {
+              "taxi": "T2",
+              "route": "R4",
+              "trips": 7,
+              "pax": 25,
+              "mobilePax": 8,
+              "specials": [],
+              "km": 45,
+              "sharedFares": 25000,
+              "specialFares": 0,
+              "takings": 25000,
+              "cash": 17000,
+              "mobile": 8000
+            },
+            {
+              "taxi": "T3",
+              "route": "R5",
+              "trips": 6,
+              "pax": 21,
+              "mobilePax": 5,
+              "specials": [
+                {
+                  "to": "AIR",
+                  "km": 15,
+                  "fare": 11000,
+                  "mobile": false
+                }
+              ],
+              "km": 87,
+              "sharedFares": 21000,
+              "specialFares": 11000,
+              "takings": 32000,
+              "cash": 27000,
+              "mobile": 5000
+            }
+          ]
+        },
+        {
+          "block": "B2",
+          "label": "Mid-morning",
+          "start": "08:30",
+          "end": "12:00",
+          "demand": 45,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R1",
+              "trips": 5,
+              "pax": 8,
+              "mobilePax": 2,
+              "specials": [],
+              "km": 23,
+              "sharedFares": 8000,
+              "specialFares": 0,
+              "takings": 8000,
+              "cash": 6000,
+              "mobile": 2000
+            },
+            {
+              "taxi": "T2",
+              "route": "R4",
+              "trips": 4,
+              "pax": 9,
+              "mobilePax": 2,
+              "specials": [],
+              "km": 27,
+              "sharedFares": 9000,
+              "specialFares": 0,
+              "takings": 9000,
+              "cash": 7000,
+              "mobile": 2000
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 3,
+              "pax": 5,
+              "mobilePax": 2,
+              "specials": [],
+              "km": 39,
+              "sharedFares": 5000,
+              "specialFares": 0,
+              "takings": 5000,
+              "cash": 3000,
+              "mobile": 2000
+            }
+          ]
+        },
+        {
+          "block": "B3",
+          "label": "Afternoon",
+          "start": "12:00",
+          "end": "15:00",
+          "demand": 54,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R1",
+              "trips": 3,
+              "pax": 6,
+              "mobilePax": 1,
+              "specials": [],
+              "km": 15,
+              "sharedFares": 6000,
+              "specialFares": 0,
+              "takings": 6000,
+              "cash": 5000,
+              "mobile": 1000
+            },
+            {
+              "taxi": "T2",
+              "route": "R4",
+              "trips": 4,
+              "pax": 8,
+              "mobilePax": 1,
+              "specials": [
+                {
+                  "to": "RIVER",
+                  "km": 6,
+                  "fare": 6000,
+                  "mobile": false
+                }
+              ],
+              "km": 39,
+              "sharedFares": 8000,
+              "specialFares": 6000,
+              "takings": 14000,
+              "cash": 13000,
+              "mobile": 1000
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 3,
+              "pax": 4,
+              "mobilePax": 1,
+              "specials": [],
+              "km": 39,
+              "sharedFares": 4000,
+              "specialFares": 0,
+              "takings": 4000,
+              "cash": 3000,
+              "mobile": 1000
+            }
+          ]
+        },
+        {
+          "block": "B4",
+          "label": "Evening peak",
+          "start": "15:00",
+          "end": "18:30",
+          "demand": 90,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R3",
+              "trips": 6,
+              "pax": 22,
+              "mobilePax": 5,
+              "specials": [],
+              "km": 21,
+              "sharedFares": 22000,
+              "specialFares": 0,
+              "takings": 22000,
+              "cash": 17000,
+              "mobile": 5000
+            },
+            {
+              "taxi": "T2",
+              "route": "R2",
+              "trips": 8,
+              "pax": 28,
+              "mobilePax": 6,
+              "specials": [],
+              "km": 59,
+              "sharedFares": 28000,
+              "specialFares": 0,
+              "takings": 28000,
+              "cash": 22000,
+              "mobile": 6000
+            },
+            {
+              "taxi": "T3",
+              "route": "R5",
+              "trips": 7,
+              "pax": 27,
+              "mobilePax": 7,
+              "specials": [
+                {
+                  "to": "PHAK",
+                  "km": 14,
+                  "fare": 10500,
+                  "mobile": true
+                }
+              ],
+              "km": 94,
+              "sharedFares": 27000,
+              "specialFares": 10500,
+              "takings": 37500,
+              "cash": 20000,
+              "mobile": 17500
+            }
+          ]
+        },
+        {
+          "block": "B5",
+          "label": "Night",
+          "start": "18:30",
+          "end": "22:00",
+          "demand": 36,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R3",
+              "trips": 3,
+              "pax": 8,
+              "mobilePax": 2,
+              "specials": [],
+              "km": 12,
+              "sharedFares": 8000,
+              "specialFares": 0,
+              "takings": 8000,
+              "cash": 6000,
+              "mobile": 2000
+            },
+            {
+              "taxi": "T2",
+              "route": "R4",
+              "trips": 2,
+              "pax": 2,
+              "mobilePax": 0,
+              "specials": [
+                {
+                  "to": "PHAK",
+                  "km": 14,
+                  "fare": 10500,
+                  "mobile": false
+                }
+              ],
+              "km": 43,
+              "sharedFares": 2000,
+              "specialFares": 10500,
+              "takings": 12500,
+              "cash": 12500,
+              "mobile": 0
+            },
+            {
+              "taxi": "T3",
+              "route": "R5",
+              "trips": 4,
+              "pax": 9,
+              "mobilePax": 5,
+              "specials": [],
+              "km": 39,
+              "sharedFares": 9000,
+              "specialFares": 0,
+              "takings": 9000,
+              "cash": 4000,
+              "mobile": 5000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "weekday": "Wed",
+      "wd": 3,
+      "holiday": false,
+      "payday": false,
+      "factor": 9,
+      "blocks": [
+        {
+          "block": "B1",
+          "label": "Morning peak",
+          "start": "05:30",
+          "end": "08:30",
+          "demand": 90,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R1",
+              "trips": 6,
+              "pax": 22,
+              "mobilePax": 8,
+              "specials": [
+                {
+                  "to": "AIR",
+                  "km": 15,
+                  "fare": 11000,
+                  "mobile": false
+                }
+              ],
+              "km": 57,
+              "sharedFares": 22000,
+              "specialFares": 11000,
+              "takings": 33000,
+              "cash": 25000,
+              "mobile": 8000
+            },
+            {
+              "taxi": "T2",
+              "route": "R2",
+              "trips": 7,
+              "pax": 25,
+              "mobilePax": 8,
+              "specials": [
+                {
+                  "to": "BLK8",
+                  "km": 10,
+                  "fare": 8000,
+                  "mobile": false
+                }
+              ],
+              "km": 72,
+              "sharedFares": 25000,
+              "specialFares": 8000,
+              "takings": 33000,
+              "cash": 25000,
+              "mobile": 8000
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 6,
+              "pax": 23,
+              "mobilePax": 4,
+              "specials": [
+                {
+                  "to": "PHAK",
+                  "km": 14,
+                  "fare": 10500,
+                  "mobile": false
+                }
+              ],
+              "km": 103,
+              "sharedFares": 23000,
+              "specialFares": 10500,
+              "takings": 33500,
+              "cash": 29500,
+              "mobile": 4000
+            }
+          ]
+        },
+        {
+          "block": "B2",
+          "label": "Mid-morning",
+          "start": "08:30",
+          "end": "12:00",
+          "demand": 45,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R1",
+              "trips": 5,
+              "pax": 9,
+              "mobilePax": 4,
+              "specials": [],
+              "km": 23,
+              "sharedFares": 9000,
+              "specialFares": 0,
+              "takings": 9000,
+              "cash": 5000,
+              "mobile": 4000
+            },
+            {
+              "taxi": "T2",
+              "route": "R4",
+              "trips": 3,
+              "pax": 6,
+              "mobilePax": 0,
+              "specials": [],
+              "km": 21,
+              "sharedFares": 6000,
+              "specialFares": 0,
+              "takings": 6000,
+              "cash": 6000,
+              "mobile": 0
+            },
+            {
+              "taxi": "T3",
+              "route": "R5",
+              "trips": 3,
+              "pax": 7,
+              "mobilePax": 2,
+              "specials": [],
+              "km": 30,
+              "sharedFares": 7000,
+              "specialFares": 0,
+              "takings": 7000,
+              "cash": 5000,
+              "mobile": 2000
+            }
+          ]
+        },
+        {
+          "block": "B3",
+          "label": "Afternoon",
+          "start": "12:00",
+          "end": "15:00",
+          "demand": 54,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R1",
+              "trips": 4,
+              "pax": 10,
+              "mobilePax": 3,
+              "specials": [],
+              "km": 19,
+              "sharedFares": 10000,
+              "specialFares": 0,
+              "takings": 10000,
+              "cash": 7000,
+              "mobile": 3000
+            },
+            {
+              "taxi": "T2",
+              "route": "R2",
+              "trips": 5,
+              "pax": 10,
+              "mobilePax": 3,
+              "specials": [],
+              "km": 38,
+              "sharedFares": 10000,
+              "specialFares": 0,
+              "takings": 10000,
+              "cash": 7000,
+              "mobile": 3000
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 5,
+              "pax": 9,
+              "mobilePax": 3,
+              "specials": [],
+              "km": 63,
+              "sharedFares": 9000,
+              "specialFares": 0,
+              "takings": 9000,
+              "cash": 6000,
+              "mobile": 3000
+            }
+          ]
+        },
+        {
+          "block": "B4",
+          "label": "Evening peak",
+          "start": "15:00",
+          "end": "18:30",
+          "demand": 90,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R1",
+              "trips": 8,
+              "pax": 30,
+              "mobilePax": 7,
+              "specials": [
+                {
+                  "to": "RIVER",
+                  "km": 6,
+                  "fare": 6000,
+                  "mobile": true
+                }
+              ],
+              "km": 47,
+              "sharedFares": 30000,
+              "specialFares": 6000,
+              "takings": 36000,
+              "cash": 23000,
+              "mobile": 13000
+            },
+            {
+              "taxi": "T2",
+              "route": "R2",
+              "trips": 8,
+              "pax": 29,
+              "mobilePax": 7,
+              "specials": [
+                {
+                  "to": "RIVER",
+                  "km": 6,
+                  "fare": 6000,
+                  "mobile": false
+                }
+              ],
+              "km": 71,
+              "sharedFares": 29000,
+              "specialFares": 6000,
+              "takings": 35000,
+              "cash": 28000,
+              "mobile": 7000
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 8,
+              "pax": 30,
+              "mobilePax": 7,
+              "specials": [
+                {
+                  "to": "AIR",
+                  "km": 15,
+                  "fare": 11000,
+                  "mobile": true
+                }
+              ],
+              "km": 129,
+              "sharedFares": 30000,
+              "specialFares": 11000,
+              "takings": 41000,
+              "cash": 23000,
+              "mobile": 18000
+            }
+          ]
+        },
+        {
+          "block": "B5",
+          "label": "Night",
+          "start": "18:30",
+          "end": "22:00",
+          "demand": 36,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R3",
+              "trips": 4,
+              "pax": 8,
+              "mobilePax": 3,
+              "specials": [
+                {
+                  "to": "AIR",
+                  "km": 15,
+                  "fare": 11000,
+                  "mobile": true
+                }
+              ],
+              "km": 45,
+              "sharedFares": 8000,
+              "specialFares": 11000,
+              "takings": 19000,
+              "cash": 5000,
+              "mobile": 14000
+            },
+            {
+              "taxi": "T2",
+              "route": "R2",
+              "trips": 3,
+              "pax": 6,
+              "mobilePax": 1,
+              "specials": [],
+              "km": 24,
+              "sharedFares": 6000,
+              "specialFares": 0,
+              "takings": 6000,
+              "cash": 5000,
+              "mobile": 1000
+            },
+            {
+              "taxi": "T3",
+              "route": "R5",
+              "trips": 2,
+              "pax": 2,
+              "mobilePax": 0,
+              "specials": [],
+              "km": 21,
+              "sharedFares": 2000,
+              "specialFares": 0,
+              "takings": 2000,
+              "cash": 2000,
+              "mobile": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "weekday": "Thu",
+      "wd": 4,
+      "holiday": false,
+      "payday": false,
+      "factor": 10,
+      "blocks": [
+        {
+          "block": "B1",
+          "label": "Morning peak",
+          "start": "05:30",
+          "end": "08:30",
+          "demand": 100,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R3",
+              "trips": 7,
+              "pax": 26,
+              "mobilePax": 3,
+              "specials": [],
+              "km": 24,
+              "sharedFares": 26000,
+              "specialFares": 0,
+              "takings": 26000,
+              "cash": 23000,
+              "mobile": 3000
+            },
+            {
+              "taxi": "T2",
+              "route": "R4",
+              "trips": 6,
+              "pax": 22,
+              "mobilePax": 6,
+              "specials": [],
+              "km": 39,
+              "sharedFares": 22000,
+              "specialFares": 0,
+              "takings": 22000,
+              "cash": 16000,
+              "mobile": 6000
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 8,
+              "pax": 30,
+              "mobilePax": 7,
+              "specials": [
+                {
+                  "to": "RIVER",
+                  "km": 6,
+                  "fare": 6000,
+                  "mobile": true
+                }
+              ],
+              "km": 111,
+              "sharedFares": 30000,
+              "specialFares": 6000,
+              "takings": 36000,
+              "cash": 23000,
+              "mobile": 13000
+            }
+          ]
+        },
+        {
+          "block": "B2",
+          "label": "Mid-morning",
+          "start": "08:30",
+          "end": "12:00",
+          "demand": 50,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R3",
+              "trips": 4,
+              "pax": 9,
+              "mobilePax": 5,
+              "specials": [],
+              "km": 15,
+              "sharedFares": 9000,
+              "specialFares": 0,
+              "takings": 9000,
+              "cash": 4000,
+              "mobile": 5000
+            },
+            {
+              "taxi": "T2",
+              "route": "R2",
+              "trips": 3,
+              "pax": 9,
+              "mobilePax": 4,
+              "specials": [],
+              "km": 24,
+              "sharedFares": 9000,
+              "specialFares": 0,
+              "takings": 9000,
+              "cash": 5000,
+              "mobile": 4000
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 5,
+              "pax": 7,
+              "mobilePax": 1,
+              "specials": [],
+              "km": 63,
+              "sharedFares": 7000,
+              "specialFares": 0,
+              "takings": 7000,
+              "cash": 6000,
+              "mobile": 1000
+            }
+          ]
+        },
+        {
+          "block": "B3",
+          "label": "Afternoon",
+          "start": "12:00",
+          "end": "15:00",
+          "demand": 60,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R3",
+              "trips": 5,
+              "pax": 15,
+              "mobilePax": 5,
+              "specials": [],
+              "km": 18,
+              "sharedFares": 15000,
+              "specialFares": 0,
+              "takings": 15000,
+              "cash": 10000,
+              "mobile": 5000
+            },
+            {
+              "taxi": "T2",
+              "route": "R4",
+              "trips": 5,
+              "pax": 14,
+              "mobilePax": 6,
+              "specials": [],
+              "km": 33,
+              "sharedFares": 14000,
+              "specialFares": 0,
+              "takings": 14000,
+              "cash": 8000,
+              "mobile": 6000
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 6,
+              "pax": 19,
+              "mobilePax": 3,
+              "specials": [],
+              "km": 75,
+              "sharedFares": 19000,
+              "specialFares": 0,
+              "takings": 19000,
+              "cash": 16000,
+              "mobile": 3000
+            }
+          ]
+        },
+        {
+          "block": "B4",
+          "label": "Evening peak",
+          "start": "15:00",
+          "end": "18:30",
+          "demand": 100,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R1",
+              "trips": 6,
+              "pax": 23,
+              "mobilePax": 3,
+              "specials": [
+                {
+                  "to": "PHAK",
+                  "km": 14,
+                  "fare": 10500,
+                  "mobile": true
+                }
+              ],
+              "km": 55,
+              "sharedFares": 23000,
+              "specialFares": 10500,
+              "takings": 33500,
+              "cash": 20000,
+              "mobile": 13500
+            },
+            {
+              "taxi": "T2",
+              "route": "R4",
+              "trips": 8,
+              "pax": 30,
+              "mobilePax": 7,
+              "specials": [],
+              "km": 51,
+              "sharedFares": 30000,
+              "specialFares": 0,
+              "takings": 30000,
+              "cash": 23000,
+              "mobile": 7000
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 7,
+              "pax": 24,
+              "mobilePax": 6,
+              "specials": [
+                {
+                  "to": "PHAK",
+                  "km": 14,
+                  "fare": 10500,
+                  "mobile": true
+                }
+              ],
+              "km": 115,
+              "sharedFares": 24000,
+              "specialFares": 10500,
+              "takings": 34500,
+              "cash": 18000,
+              "mobile": 16500
+            }
+          ]
+        },
+        {
+          "block": "B5",
+          "label": "Night",
+          "start": "18:30",
+          "end": "22:00",
+          "demand": 40,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R1",
+              "trips": 4,
+              "pax": 7,
+              "mobilePax": 2,
+              "specials": [],
+              "km": 19,
+              "sharedFares": 7000,
+              "specialFares": 0,
+              "takings": 7000,
+              "cash": 5000,
+              "mobile": 2000
+            },
+            {
+              "taxi": "T2",
+              "route": "R4",
+              "trips": 3,
+              "pax": 5,
+              "mobilePax": 2,
+              "specials": [
+                {
+                  "to": "RIVER",
+                  "km": 6,
+                  "fare": 6000,
+                  "mobile": true
+                }
+              ],
+              "km": 33,
+              "sharedFares": 5000,
+              "specialFares": 6000,
+              "takings": 11000,
+              "cash": 3000,
+              "mobile": 8000
+            },
+            {
+              "taxi": "T3",
+              "route": "R5",
+              "trips": 4,
+              "pax": 7,
+              "mobilePax": 2,
+              "specials": [],
+              "km": 39,
+              "sharedFares": 7000,
+              "specialFares": 0,
+              "takings": 7000,
+              "cash": 5000,
+              "mobile": 2000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "weekday": "Fri",
+      "wd": 5,
+      "holiday": false,
+      "payday": false,
+      "factor": 12,
+      "blocks": [
+        {
+          "block": "B1",
+          "label": "Morning peak",
+          "start": "05:30",
+          "end": "08:30",
+          "demand": 120,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R1",
+              "trips": 10,
+              "pax": 40,
+              "mobilePax": 9,
+              "specials": [
+                {
+                  "to": "BLK8",
+                  "km": 10,
+                  "fare": 8000,
+                  "mobile": true
+                }
+              ],
+              "km": 63,
+              "sharedFares": 40000,
+              "specialFares": 8000,
+              "takings": 48000,
+              "cash": 31000,
+              "mobile": 17000
+            },
+            {
+              "taxi": "T2",
+              "route": "R4",
+              "trips": 8,
+              "pax": 32,
+              "mobilePax": 11,
+              "specials": [
+                {
+                  "to": "BLK8",
+                  "km": 10,
+                  "fare": 8000,
+                  "mobile": true
+                }
+              ],
+              "km": 71,
+              "sharedFares": 32000,
+              "specialFares": 8000,
+              "takings": 40000,
+              "cash": 21000,
+              "mobile": 19000
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 10,
+              "pax": 40,
+              "mobilePax": 9,
+              "specials": [
+                {
+                  "to": "RIVER",
+                  "km": 6,
+                  "fare": 6000,
+                  "mobile": false
+                }
+              ],
+              "km": 135,
+              "sharedFares": 40000,
+              "specialFares": 6000,
+              "takings": 46000,
+              "cash": 37000,
+              "mobile": 9000
+            }
+          ]
+        },
+        {
+          "block": "B2",
+          "label": "Mid-morning",
+          "start": "08:30",
+          "end": "12:00",
+          "demand": 60,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R1",
+              "trips": 4,
+              "pax": 9,
+              "mobilePax": 4,
+              "specials": [],
+              "km": 19,
+              "sharedFares": 9000,
+              "specialFares": 0,
+              "takings": 9000,
+              "cash": 5000,
+              "mobile": 4000
+            },
+            {
+              "taxi": "T2",
+              "route": "R2",
+              "trips": 5,
+              "pax": 16,
+              "mobilePax": 4,
+              "specials": [],
+              "km": 38,
+              "sharedFares": 16000,
+              "specialFares": 0,
+              "takings": 16000,
+              "cash": 12000,
+              "mobile": 4000
+            },
+            {
+              "taxi": "T3",
+              "route": "R5",
+              "trips": 5,
+              "pax": 17,
+              "mobilePax": 6,
+              "specials": [],
+              "km": 48,
+              "sharedFares": 17000,
+              "specialFares": 0,
+              "takings": 17000,
+              "cash": 11000,
+              "mobile": 6000
+            }
+          ]
+        },
+        {
+          "block": "B3",
+          "label": "Afternoon",
+          "start": "12:00",
+          "end": "15:00",
+          "demand": 72,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R1",
+              "trips": 6,
+              "pax": 18,
+              "mobilePax": 4,
+              "specials": [
+                {
+                  "to": "RIVER",
+                  "km": 6,
+                  "fare": 6000,
+                  "mobile": true
+                }
+              ],
+              "km": 39,
+              "sharedFares": 18000,
+              "specialFares": 6000,
+              "takings": 24000,
+              "cash": 14000,
+              "mobile": 10000
+            },
+            {
+              "taxi": "T2",
+              "route": "R4",
+              "trips": 4,
+              "pax": 14,
+              "mobilePax": 6,
+              "specials": [],
+              "km": 27,
+              "sharedFares": 14000,
+              "specialFares": 0,
+              "takings": 14000,
+              "cash": 8000,
+              "mobile": 6000
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 6,
+              "pax": 18,
+              "mobilePax": 7,
+              "specials": [],
+              "km": 75,
+              "sharedFares": 18000,
+              "specialFares": 0,
+              "takings": 18000,
+              "cash": 11000,
+              "mobile": 7000
+            }
+          ]
+        },
+        {
+          "block": "B4",
+          "label": "Evening peak",
+          "start": "15:00",
+          "end": "18:30",
+          "demand": 120,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R1",
+              "trips": 9,
+              "pax": 36,
+              "mobilePax": 8,
+              "specials": [],
+              "km": 39,
+              "sharedFares": 36000,
+              "specialFares": 0,
+              "takings": 36000,
+              "cash": 28000,
+              "mobile": 8000
+            },
+            {
+              "taxi": "T2",
+              "route": "R2",
+              "trips": 9,
+              "pax": 36,
+              "mobilePax": 8,
+              "specials": [],
+              "km": 66,
+              "sharedFares": 36000,
+              "specialFares": 0,
+              "takings": 36000,
+              "cash": 28000,
+              "mobile": 8000
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 8,
+              "pax": 32,
+              "mobilePax": 9,
+              "specials": [
+                {
+                  "to": "AIR",
+                  "km": 15,
+                  "fare": 11000,
+                  "mobile": true
+                }
+              ],
+              "km": 129,
+              "sharedFares": 32000,
+              "specialFares": 11000,
+              "takings": 43000,
+              "cash": 23000,
+              "mobile": 20000
+            }
+          ]
+        },
+        {
+          "block": "B5",
+          "label": "Night",
+          "start": "18:30",
+          "end": "22:00",
+          "demand": 48,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R3",
+              "trips": 4,
+              "pax": 4,
+              "mobilePax": 1,
+              "specials": [],
+              "km": 15,
+              "sharedFares": 4000,
+              "specialFares": 0,
+              "takings": 4000,
+              "cash": 3000,
+              "mobile": 1000
+            },
+            {
+              "taxi": "T2",
+              "route": "R4",
+              "trips": 5,
+              "pax": 7,
+              "mobilePax": 0,
+              "specials": [],
+              "km": 33,
+              "sharedFares": 7000,
+              "specialFares": 0,
+              "takings": 7000,
+              "cash": 7000,
+              "mobile": 0
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 5,
+              "pax": 7,
+              "mobilePax": 2,
+              "specials": [],
+              "km": 63,
+              "sharedFares": 7000,
+              "specialFares": 0,
+              "takings": 7000,
+              "cash": 5000,
+              "mobile": 2000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "weekday": "Sat",
+      "wd": 6,
+      "holiday": false,
+      "payday": false,
+      "factor": 8,
+      "blocks": [
+        {
+          "block": "B1",
+          "label": "Morning peak",
+          "start": "05:30",
+          "end": "08:30",
+          "demand": 80,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R1",
+              "trips": 7,
+              "pax": 24,
+              "mobilePax": 9,
+              "specials": [
+                {
+                  "to": "PHAK",
+                  "km": 14,
+                  "fare": 10500,
+                  "mobile": true
+                }
+              ],
+              "km": 59,
+              "sharedFares": 24000,
+              "specialFares": 10500,
+              "takings": 34500,
+              "cash": 15000,
+              "mobile": 19500
+            },
+            {
+              "taxi": "T2",
+              "route": "R2",
+              "trips": 7,
+              "pax": 21,
+              "mobilePax": 4,
+              "specials": [],
+              "km": 52,
+              "sharedFares": 21000,
+              "specialFares": 0,
+              "takings": 21000,
+              "cash": 17000,
+              "mobile": 4000
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 7,
+              "pax": 19,
+              "mobilePax": 4,
+              "specials": [
+                {
+                  "to": "RIVER",
+                  "km": 6,
+                  "fare": 6000,
+                  "mobile": true
+                }
+              ],
+              "km": 99,
+              "sharedFares": 19000,
+              "specialFares": 6000,
+              "takings": 25000,
+              "cash": 15000,
+              "mobile": 10000
+            }
+          ]
+        },
+        {
+          "block": "B2",
+          "label": "Mid-morning",
+          "start": "08:30",
+          "end": "12:00",
+          "demand": 40,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R3",
+              "trips": 4,
+              "pax": 12,
+              "mobilePax": 2,
+              "specials": [],
+              "km": 15,
+              "sharedFares": 12000,
+              "specialFares": 0,
+              "takings": 12000,
+              "cash": 10000,
+              "mobile": 2000
+            },
+            {
+              "taxi": "T2",
+              "route": "R4",
+              "trips": 4,
+              "pax": 7,
+              "mobilePax": 3,
+              "specials": [],
+              "km": 27,
+              "sharedFares": 7000,
+              "specialFares": 0,
+              "takings": 7000,
+              "cash": 4000,
+              "mobile": 3000
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 2,
+              "pax": 5,
+              "mobilePax": 1,
+              "specials": [
+                {
+                  "to": "BLK8",
+                  "km": 10,
+                  "fare": 8000,
+                  "mobile": true
+                }
+              ],
+              "km": 47,
+              "sharedFares": 5000,
+              "specialFares": 8000,
+              "takings": 13000,
+              "cash": 4000,
+              "mobile": 9000
+            }
+          ]
+        },
+        {
+          "block": "B3",
+          "label": "Afternoon",
+          "start": "12:00",
+          "end": "15:00",
+          "demand": 48,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R3",
+              "trips": 4,
+              "pax": 8,
+              "mobilePax": 3,
+              "specials": [],
+              "km": 15,
+              "sharedFares": 8000,
+              "specialFares": 0,
+              "takings": 8000,
+              "cash": 5000,
+              "mobile": 3000
+            },
+            {
+              "taxi": "T2",
+              "route": "R4",
+              "trips": 3,
+              "pax": 6,
+              "mobilePax": 2,
+              "specials": [],
+              "km": 21,
+              "sharedFares": 6000,
+              "specialFares": 0,
+              "takings": 6000,
+              "cash": 4000,
+              "mobile": 2000
+            },
+            {
+              "taxi": "T3",
+              "route": "R5",
+              "trips": 5,
+              "pax": 13,
+              "mobilePax": 6,
+              "specials": [],
+              "km": 48,
+              "sharedFares": 13000,
+              "specialFares": 0,
+              "takings": 13000,
+              "cash": 7000,
+              "mobile": 6000
+            }
+          ]
+        },
+        {
+          "block": "B4",
+          "label": "Evening peak",
+          "start": "15:00",
+          "end": "18:30",
+          "demand": 80,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R3",
+              "trips": 7,
+              "pax": 23,
+              "mobilePax": 6,
+              "specials": [
+                {
+                  "to": "RIVER",
+                  "km": 6,
+                  "fare": 6000,
+                  "mobile": false
+                }
+              ],
+              "km": 36,
+              "sharedFares": 23000,
+              "specialFares": 6000,
+              "takings": 29000,
+              "cash": 23000,
+              "mobile": 6000
+            },
+            {
+              "taxi": "T2",
+              "route": "R2",
+              "trips": 5,
+              "pax": 16,
+              "mobilePax": 5,
+              "specials": [
+                {
+                  "to": "AIR",
+                  "km": 15,
+                  "fare": 11000,
+                  "mobile": false
+                }
+              ],
+              "km": 68,
+              "sharedFares": 16000,
+              "specialFares": 11000,
+              "takings": 27000,
+              "cash": 22000,
+              "mobile": 5000
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 5,
+              "pax": 15,
+              "mobilePax": 7,
+              "specials": [
+                {
+                  "to": "PHAK",
+                  "km": 14,
+                  "fare": 10500,
+                  "mobile": false
+                }
+              ],
+              "km": 91,
+              "sharedFares": 15000,
+              "specialFares": 10500,
+              "takings": 25500,
+              "cash": 18500,
+              "mobile": 7000
+            }
+          ]
+        },
+        {
+          "block": "B5",
+          "label": "Night",
+          "start": "18:30",
+          "end": "22:00",
+          "demand": 32,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R1",
+              "trips": 3,
+              "pax": 4,
+              "mobilePax": 2,
+              "specials": [
+                {
+                  "to": "PHAK",
+                  "km": 14,
+                  "fare": 10500,
+                  "mobile": false
+                }
+              ],
+              "km": 43,
+              "sharedFares": 4000,
+              "specialFares": 10500,
+              "takings": 14500,
+              "cash": 12500,
+              "mobile": 2000
+            },
+            {
+              "taxi": "T2",
+              "route": "R4",
+              "trips": 3,
+              "pax": 3,
+              "mobilePax": 1,
+              "specials": [],
+              "km": 21,
+              "sharedFares": 3000,
+              "specialFares": 0,
+              "takings": 3000,
+              "cash": 2000,
+              "mobile": 1000
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 4,
+              "pax": 6,
+              "mobilePax": 1,
+              "specials": [],
+              "km": 51,
+              "sharedFares": 6000,
+              "specialFares": 0,
+              "takings": 6000,
+              "cash": 5000,
+              "mobile": 1000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "weekday": "Sun",
+      "wd": 0,
+      "holiday": false,
+      "payday": false,
+      "factor": 4,
+      "blocks": [
+        {
+          "block": "B1",
+          "label": "Morning peak",
+          "start": "05:30",
+          "end": "08:30",
+          "demand": 40,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R1",
+              "trips": 2,
+              "pax": 5,
+              "mobilePax": 0,
+              "specials": [],
+              "km": 11,
+              "sharedFares": 5000,
+              "specialFares": 0,
+              "takings": 5000,
+              "cash": 5000,
+              "mobile": 0
+            },
+            {
+              "taxi": "T2",
+              "route": "R2",
+              "trips": 3,
+              "pax": 8,
+              "mobilePax": 0,
+              "specials": [],
+              "km": 24,
+              "sharedFares": 8000,
+              "specialFares": 0,
+              "takings": 8000,
+              "cash": 8000,
+              "mobile": 0
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 3,
+              "pax": 5,
+              "mobilePax": 1,
+              "specials": [],
+              "km": 39,
+              "sharedFares": 5000,
+              "specialFares": 0,
+              "takings": 5000,
+              "cash": 4000,
+              "mobile": 1000
+            }
+          ]
+        },
+        {
+          "block": "B2",
+          "label": "Mid-morning",
+          "start": "08:30",
+          "end": "12:00",
+          "demand": 20,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R3",
+              "trips": 3,
+              "pax": 3,
+              "mobilePax": 2,
+              "specials": [],
+              "km": 12,
+              "sharedFares": 3000,
+              "specialFares": 0,
+              "takings": 3000,
+              "cash": 1000,
+              "mobile": 2000
+            },
+            {
+              "taxi": "T2",
+              "route": "R2",
+              "trips": 1,
+              "pax": 2,
+              "mobilePax": 1,
+              "specials": [],
+              "km": 10,
+              "sharedFares": 2000,
+              "specialFares": 0,
+              "takings": 2000,
+              "cash": 1000,
+              "mobile": 1000
+            },
+            {
+              "taxi": "T3",
+              "route": "R5",
+              "trips": 1,
+              "pax": 1,
+              "mobilePax": 0,
+              "specials": [
+                {
+                  "to": "RIVER",
+                  "km": 6,
+                  "fare": 6000,
+                  "mobile": false
+                }
+              ],
+              "km": 24,
+              "sharedFares": 1000,
+              "specialFares": 6000,
+              "takings": 7000,
+              "cash": 7000,
+              "mobile": 0
+            }
+          ]
+        },
+        {
+          "block": "B3",
+          "label": "Afternoon",
+          "start": "12:00",
+          "end": "15:00",
+          "demand": 24,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R1",
+              "trips": 1,
+              "pax": 1,
+              "mobilePax": 1,
+              "specials": [
+                {
+                  "to": "RIVER",
+                  "km": 6,
+                  "fare": 6000,
+                  "mobile": true
+                }
+              ],
+              "km": 19,
+              "sharedFares": 1000,
+              "specialFares": 6000,
+              "takings": 7000,
+              "cash": 0,
+              "mobile": 7000
+            },
+            {
+              "taxi": "T2",
+              "route": "R4",
+              "trips": 3,
+              "pax": 4,
+              "mobilePax": 1,
+              "specials": [],
+              "km": 21,
+              "sharedFares": 4000,
+              "specialFares": 0,
+              "takings": 4000,
+              "cash": 3000,
+              "mobile": 1000
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 1,
+              "pax": 2,
+              "mobilePax": 0,
+              "specials": [],
+              "km": 15,
+              "sharedFares": 2000,
+              "specialFares": 0,
+              "takings": 2000,
+              "cash": 2000,
+              "mobile": 0
+            }
+          ]
+        },
+        {
+          "block": "B4",
+          "label": "Evening peak",
+          "start": "15:00",
+          "end": "18:30",
+          "demand": 40,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R1",
+              "trips": 3,
+              "pax": 5,
+              "mobilePax": 1,
+              "specials": [],
+              "km": 15,
+              "sharedFares": 5000,
+              "specialFares": 0,
+              "takings": 5000,
+              "cash": 4000,
+              "mobile": 1000
+            },
+            {
+              "taxi": "T2",
+              "route": "R4",
+              "trips": 2,
+              "pax": 5,
+              "mobilePax": 4,
+              "specials": [],
+              "km": 15,
+              "sharedFares": 5000,
+              "specialFares": 0,
+              "takings": 5000,
+              "cash": 1000,
+              "mobile": 4000
+            },
+            {
+              "taxi": "T3",
+              "route": "R5",
+              "trips": 4,
+              "pax": 8,
+              "mobilePax": 2,
+              "specials": [
+                {
+                  "to": "AIR",
+                  "km": 15,
+                  "fare": 11000,
+                  "mobile": false
+                }
+              ],
+              "km": 69,
+              "sharedFares": 8000,
+              "specialFares": 11000,
+              "takings": 19000,
+              "cash": 17000,
+              "mobile": 2000
+            }
+          ]
+        },
+        {
+          "block": "B5",
+          "label": "Night",
+          "start": "18:30",
+          "end": "22:00",
+          "demand": 16,
+          "taxis": [
+            {
+              "taxi": "T1",
+              "route": "R3",
+              "trips": 2,
+              "pax": 2,
+              "mobilePax": 0,
+              "specials": [
+                {
+                  "to": "BLK8",
+                  "km": 10,
+                  "fare": 8000,
+                  "mobile": true
+                }
+              ],
+              "km": 29,
+              "sharedFares": 2000,
+              "specialFares": 8000,
+              "takings": 10000,
+              "cash": 2000,
+              "mobile": 8000
+            },
+            {
+              "taxi": "T2",
+              "route": "R4",
+              "trips": 1,
+              "pax": 2,
+              "mobilePax": 1,
+              "specials": [],
+              "km": 9,
+              "sharedFares": 2000,
+              "specialFares": 0,
+              "takings": 2000,
+              "cash": 1000,
+              "mobile": 1000
+            },
+            {
+              "taxi": "T3",
+              "route": "R6",
+              "trips": 1,
+              "pax": 1,
+              "mobilePax": 0,
+              "specials": [],
+              "km": 15,
+              "sharedFares": 1000,
+              "specialFares": 0,
+              "takings": 1000,
+              "cash": 1000,
+              "mobile": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

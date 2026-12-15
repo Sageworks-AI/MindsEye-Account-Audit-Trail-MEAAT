@@ -1,0 +1,104 @@
+name: Deploy
+
+# Shows the system running, then deploys the HTML site to GitHub Pages.
+#
+#   build   runs on every push and on demand, on any branch:
+#           1. engine check (every check on one board; required checks gate)
+#           2. production client build
+#           3. system run: boot the production server, seed it, query the
+#              API, verify the hash chain, restart it on the same journal,
+#              and run the Gaborone taxi simulation in perpetual mode
+#           4. build the static site (engine board, taxi week 1, taxi run,
+#              system-run transcript, demo report) and upload it
+#   deploy  publishes that site to GitHub Pages, from main only.
+#
+# On other branches the site is still built and attached to the run as the
+# "github-pages" artifact, so it can be downloaded and previewed.
+#
+# One-time setup: Settings > Pages > Build and deployment > Source:
+# "GitHub Actions".
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Run the system and build the site
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools for the optional C++ twins
+        run: sudo apt-get update && sudo apt-get install -y cmake build-essential
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Engine check
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p out
+          node scripts/engine.mjs check | tee out/engine-board.txt
+
+      - name: Build the production client
+        run: npm run build
+
+      - name: System run (boot, seed, query, verify, restart, taxi simulation)
+        run: node scripts/system-run.mjs --out out/system-run.json
+
+      - name: Build the HTML site
+        run: node scripts/build-site.mjs --out site --board out/engine-board.txt --run out/system-run.json --weeks 12
+
+      - name: Site summary
+        shell: bash
+        run: |
+          {
+            echo "## Site"
+            echo
+            echo "| Page | Bytes |"
+            echo "| --- | ---: |"
+            find site -name '*.html' -printf '| %P | %s |\n' | sort
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
