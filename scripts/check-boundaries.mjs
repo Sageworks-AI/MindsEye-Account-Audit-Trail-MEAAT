@@ -28,6 +28,11 @@ const CODE_EXT = new Set(['.mjs', '.js', '.jsx', '.ts', '.tsx']);
 
 const BRIDGE_ALLOWED_CORE_FILE = 'core/schema.mjs';
 
+// sourcing/ reads accounting files into a staging area. From core it may use
+// only the two pure helpers for dates and integer money; nothing that
+// touches the ledger, cards or the journal.
+const SOURCING_ALLOWED_CORE_FILES = Object.freeze(['core/time.mjs', 'core/money.mjs']);
+
 const AREA_RULES = [
   ['app/src/attention', { paths: ['attention', 'bridge'], bare: ['react', 'react-dom'] }],
   ['app/src',           { paths: ['view', 'resolve', 'space', 'attention', 'bridge',
@@ -50,6 +55,9 @@ const AREA_RULES = [
   // Simulations built on the engine: may use the ledger core and the
   // journal store, nothing that draws or decides layout.
   ['sim',               { paths: ['core', 'store'], bare: [] }],
+  // Account sourcing (staging only): node: built-ins, its own files, and the
+  // core files in SOURCING_ALLOWED_CORE_FILES.
+  ['sourcing',          { paths: ['core'], bare: [] }],
   ['test',              'ANY'],
   ['scripts',           'ANY'],
 ];
@@ -131,6 +139,14 @@ export function checkFile(relPath, source) {
         }
         continue;
       }
+      if (area.prefix === 'sourcing' && target.prefix === 'core') {
+        if (!SOURCING_ALLOWED_CORE_FILES.includes(resolved)) {
+          violations.push(
+            `${relPath}: sourcing may only import ${SOURCING_ALLOWED_CORE_FILES.join(', ')} from core ` +
+            `(got "${resolved}")`);
+        }
+        continue;
+      }
       if (paths.includes(target.prefix)) continue;
       violations.push(
         `${relPath}: import "${spec}" -> area "${target.prefix}" ` +
@@ -146,6 +162,11 @@ export function checkFile(relPath, source) {
         violations.push(
           `${relPath}: bridge may not use bare import "${spec}" to reach core ` +
           `(relative import of ${BRIDGE_ALLOWED_CORE_FILE} only)`);
+        continue;
+      }
+      if (area.prefix === 'sourcing' && pkg === 'core') {
+        violations.push(
+          `${relPath}: sourcing may not use bare import "${spec}" to reach core`);
         continue;
       }
       if (paths.includes(pkg)) continue;

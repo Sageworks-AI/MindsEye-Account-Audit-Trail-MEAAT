@@ -1,0 +1,7 @@
+{
+  "slots": [
+    { "id": "assets-monthly", "name": "Assets by month", "tags": ["asset"], "grain": "month", "from": "2026-01-01", "to": "2026-03-31" },
+    { "id": "liabilities-weekly", "name": "Liabilities by week", "tags": ["liability"], "grain": "week", "from": "2026-01-01", "to": "2026-03-31" },
+    { "id": "all-quarterly", "name": "Everything by quarter", "tags": ["asset", "liability", "equity", "revenue", "expense"], "grain": "quarter", "from": "2026-01-01", "to": "2026-12-31" }
+  ]
+}

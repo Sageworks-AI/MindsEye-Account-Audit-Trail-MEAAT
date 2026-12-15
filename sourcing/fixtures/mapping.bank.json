@@ -1,0 +1,13 @@
+{
+  "name": "bank-statement",
+  "currency": "BWP",
+  "exponent": 2,
+  "dateFormat": "YYYY-MM-DD",
+  "columns": {
+    "date": "date",
+    "amount": "amount",
+    "description": "description",
+    "accountCode": "account code",
+    "accountType": "account type"
+  }
+}

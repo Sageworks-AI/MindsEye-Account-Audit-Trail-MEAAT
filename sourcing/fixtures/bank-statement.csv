@@ -1,0 +1,21 @@
+Date,Description,Amount,Account Code,Account Type
+2026-01-05,Opening deposit from owner,"50,000.00",3000,equity
+2026-01-06,Taxi fares banked,"1,234.50",1000,asset
+2026-01-12,Fuel - Engen Broadhurst,-850.00,5100,
+2026-01-15,"Loan drawdown, First National Bank","20,000.00",2000,liability
+2026-01-15,Vehicle licence renewal,(1200.00),5200,expense
+2026-01-15,Taxi fares banked,980.00,1000,asset
+2026-01-20,Insurance premium,-640.00,5300,expense
+2026-01-31,Bank charges,-45.50,,
+2026-02-02,Taxi fares banked,"1,410.00",1000,asset
+2026-02-09,Loan repayment,(2000.00),2000,liability
+2026-02-14,Tyre replacement,,5400,expense
+2026-02-17,Fuel - Puma Mogoditshane,-910.25,5100,expense
+2026-02-23,Taxi fares banked,"1,120.00",1000,asset
+2026-02-30,Fare refund,-10.00,4000,revenue
+2026-03-02,Fare income transfer,"2,300.00",4000,revenue
+2026-03-09,Loan repayment,(2000.00),2000,liability
+2026-03-16,Driver wages,"-3,000.00",5500,expense
+2026-03-23,Taxi fares banked,"1,050.00",1000,asset
+2026-03-30,Owner drawings,-500.00,3100,Equity
+2026-03-31,Interest earned,12.30,4100,revenue
