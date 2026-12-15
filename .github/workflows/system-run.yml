@@ -1,0 +1,58 @@
+name: System run
+
+# Shows the system running end to end on every push: the engine board, then
+# the account-sourcing sub-engine on the fixture bank statement, run twice
+# and byte-compared (determinism promise). The slot tables and the Unplaced
+# count go to the run summary; the staging folder is uploaded as an artifact.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  system-run:
+    name: Engine check and account sourcing
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/meaat-setup
+
+      - name: Engine check (board to the run summary)
+        run: node scripts/engine.mjs check
+
+      - name: Source the fixture statement twice and byte-diff staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(sourcing/fixtures/bank-statement.csv
+            --mapping sourcing/fixtures/mapping.bank.json
+            --chart sourcing/fixtures/chart.json
+            --slots sourcing/fixtures/slots.json)
+          npm run --silent source -- "${args[@]}" --out data/staging
+          npm run --silent source -- "${args[@]}" --out out/staging-second
+          diff -r data/staging out/staging-second
+          echo "staging output is byte-identical across two runs"
+
+      - name: Slot tables and Unplaced count to the run summary
+        shell: bash
+        run: |
+          set -euo pipefail
+          report_md=$(ls data/staging/*.report.md)
+          report_json=$(ls data/staging/*.report.json)
+          unplaced=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).counts.unplaced)' "$report_json")
+          {
+            echo "## Account sourcing"
+            echo
+            echo "**Unplaced lines: ${unplaced}** (left for a hand tag)"
+            echo
+            cat "$report_md"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload staging
+        uses: actions/upload-artifact@v4
+        with:
+          name: sourcing-staging
+          path: data/staging
+          if-no-files-found: error

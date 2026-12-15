@@ -13,6 +13,7 @@
 //   taxi/weeks.html     the taxi business run on for N weeks, week by week
 //   taxi/week-1/*       the committed week-1 files (journal, markdown)
 //   run.html            the system-run transcript (scripts/system-run.mjs)
+//   sourcing.html       account sourcing on the fixture bank statement
 //
 // Every money figure comes from a card builder; the card's checks and hash
 // are shown next to it. The build refuses to publish a failing card.
@@ -22,6 +23,8 @@ import { fileURLToPath } from 'node:url';
 import { setupDemo, buildReport } from '../demo/report.mjs';
 import { addDays } from '../core/time.mjs';
 import { simulate } from '../sim/taxi/simulate.mjs';
+import { sourceFile, reportJson } from '../sourcing/index.mjs';
+import { formatMinor } from '../core/money.mjs';
 import { buildStatements, pula } from '../sim/taxi/statements.mjs';
 import {
   LOCATIONS, ROUTES, FLEET, TIME_BLOCKS, DEFAULT_START, SHARED_FARE,
@@ -86,7 +89,7 @@ function page({ title, depth = 0, body }) {
 </head>
 <body>
 <header><div class="wrap"><strong>MEAAT</strong>
-<nav><a href="${up}index.html">Engine</a><a href="${up}taxi/index.html">Taxi week 1</a><a href="${up}taxi/weeks.html">Taxi, running on</a><a href="${up}run.html">System run</a><a href="${up}report.html">Demo report</a></nav>
+<nav><a href="${up}index.html">Engine</a><a href="${up}taxi/index.html">Taxi week 1</a><a href="${up}taxi/weeks.html">Taxi, running on</a><a href="${up}run.html">System run</a><a href="${up}sourcing.html">Sourcing</a><a href="${up}report.html">Demo report</a></nav>
 </div></header>
 <main class="wrap">
 ${body}
@@ -156,6 +159,7 @@ ${boardHtml}
 <li><a href="taxi/index.html">Gaborone taxi, week 1</a>: a placeholder three-car taxi business in pula, its time blocks and its statements.</li>
 <li><a href="taxi/weeks.html">Gaborone taxi, running on</a>: the same business simulated week after week in perpetual mode.</li>
 <li><a href="run.html">System run</a>: the production server booted, seeded, queried, restarted and verified.</li>
+<li><a href="sourcing.html">Sourcing</a>: a bank statement read into tagged, time-labelled lines and sorted into slots; unknowns left for a hand tag.</li>
 <li><a href="report.html">Demo report</a>: the engine's acceptance report (layout solver, impact, trail, attention, checks).</li>
 </ul>`,
   });
@@ -300,6 +304,40 @@ function runPage(run) {
   });
 }
 
+// ---- sourcing ------------------------------------------------------------------------
+
+export function sourcingPage() {
+  const fx = (f) => join(ROOT, 'sourcing', 'fixtures', f);
+  const json = (f) => JSON.parse(readFileSync(fx(f), 'utf8'));
+  const stage = sourceFile({
+    fileName: 'bank-statement.csv',
+    bytes: readFileSync(fx('bank-statement.csv')),
+    mapping: json('mapping.bank.json'),
+    chart: json('chart.json'),
+    slots: json('slots.json'),
+  });
+  const r = reportJson(stage);
+  const amt = (m) => (m === null ? 'unknown' : `${r.currency} ${formatMinor(m, { code: r.currency, exponent: r.exponent })}`);
+  const head = '<tr><th>Where</th><th>Date</th><th>Description</th><th>Tag</th><th class="num">Amount</th></tr>';
+  const row = (l, extra = '') => `<tr><td><code>${esc(`${l.file}:${l.row ?? 'manual'}#${l.pick}`)}</code></td><td>${esc(l.date ?? 'unknown')}</td><td>${esc(l.description)}</td><td>${esc(l.tag)}</td><td class="num">${esc(amt(l.amountMinor))}</td>${extra}</tr>`;
+  const slots = r.slots.map((sl) => `<h2>${esc(sl.name)}</h2>
+<p class="muted">${esc(sl.grain)} buckets, tags ${esc(sl.tags.join(', '))}, ${esc(sl.from)} to ${esc(sl.to)}.</p>
+<table>${head}${sl.buckets.map((b) => `<tr><th colspan="5">${esc(b.key)}</th></tr>${b.lines.map((l) => row(l)).join('')}<tr><td></td><td></td><td><b>Subtotal ${esc(b.key)}</b></td><td></td><td class="num"><b>${esc(amt(b.subtotalMinor))}</b></td></tr>`).join('')}</table>`).join('\n');
+  const unplaced = r.unplaced.length
+    ? `<table><tr><th>Where</th><th>Date</th><th>Description</th><th>Tag</th><th class="num">Amount</th><th>Unknown</th></tr>${r.unplaced.map((l) => row(l, `<td>${esc(l.unknown.join(', '))}</td>`)).join('')}</table>`
+    : '<p>None.</p>';
+  return page({
+    title: 'Account sourcing',
+    body: `<h1>Account sourcing</h1>
+<p>The fixture bank statement (<code>sourcing/fixtures/bank-statement.csv</code>, sha256 <code>${esc(r.file.sha256.slice(0, 16))}</code>) read by the sourcing sub-engine. Every amount keeps its file, row and pick. Tags come only from the file's type column or the chart; nothing is guessed. This is staging: nothing is posted to the journal.</p>
+<p>${r.counts.lines} lines, ${r.counts.placed} placed in a slot, <b>${r.counts.unplaced} unplaced</b>, ${r.counts.outsideSlots} outside every slot.</p>
+${slots}
+<h2>Unplaced (${r.unplaced.length})</h2>
+<p class="muted">Lines with a field the code could not identify. Tag them by hand.</p>
+${unplaced}`,
+  });
+}
+
 // ---- main ---------------------------------------------------------------------------
 
 export function buildSite({ out, board, run, weeks = 12 }) {
@@ -320,6 +358,7 @@ export function buildSite({ out, board, run, weeks = 12 }) {
     'taxi/index.html': week.html,
     'taxi/weeks.html': running.html,
     'run.html': runPage(run),
+    'sourcing.html': sourcingPage(),
     '.nojekyll': '',
   };
   for (const [name, body] of Object.entries(files)) writeFileSync(join(out, name), body, 'utf8');
