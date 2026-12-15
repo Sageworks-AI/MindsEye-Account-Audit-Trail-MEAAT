@@ -7,7 +7,7 @@
 // pointer-sourced FOCUS is only accepted if its epoch is strictly greater
 // than the last. This prevents an oscillation where a layout shift moves a
 // pane under a stationary cursor and re-triggers focus forever.
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { planForAttention } from '../hooks/useAttention.js';
 import { PageFrame } from '../components/PageFrame.jsx';
 
@@ -15,13 +15,31 @@ export function PagesLayer({
   attention, frame, cardMap, cards, cacheStates, viewport, onFocusActor,
 }) {
   const epochRef = useRef(0);
+  const layerRef = useRef(null);
+  // The plan is computed for the space this layer really has. The workspace
+  // viewport is only the starting guess until the first measurement.
+  const [size, setSize] = useState(null);
+  useEffect(() => {
+    const el = layerRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const measure = () => {
+      const w = Math.floor(el.clientWidth);
+      const h = Math.floor(el.clientHeight);
+      if (w > 0 && h > 0) setSize((s) => (s && s.w === w && s.h === h ? s : { w, h }));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const area = size || viewport;
 
   const plan = useMemo(() => {
     if (!attention || !attention.ring || attention.ring.length === 0) {
       return { panes: [], focalIndex: -1 };
     }
-    return planForAttention(attention, cardMap, viewport);
-  }, [attention, cardMap, viewport.w, viewport.h]);
+    return planForAttention(attention, cardMap, area);
+  }, [attention, cardMap, area.w, area.h]);
 
   // Adjust the epoch on every plan change. A layout change that moves a
   // pane under a stationary cursor must not cause a second focus change
@@ -39,22 +57,18 @@ export function PagesLayer({
     }
   };
 
-  if (plan.error) {
+  if (plan.error || !plan.panes || plan.panes.length === 0) {
     return (
-      <div className="pages-empty" role="status">
-        <div>
-          <p>Layout error: {plan.error}</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!plan.panes || plan.panes.length === 0) {
-    return (
-      <div className="pages-empty" role="status">
-        <div>
-          <p>No cards open. Use the command box to open one, e.g.</p>
-          <pre>open balance sheet for 2026-01-01 to 2026-03-31</pre>
+      <div className="pages-layer" ref={layerRef} role="region" aria-label="Cards">
+        <div className="pages-empty" role="status">
+          {plan.error
+            ? <div><p>Layout error: {plan.error}</p></div>
+            : (
+              <div>
+                <p>No cards open. Use the command box to open one, e.g.</p>
+                <pre>open balance sheet for 2026-01-01 to 2026-03-31</pre>
+              </div>
+            )}
         </div>
       </div>
     );
@@ -67,7 +81,7 @@ export function PagesLayer({
   const focalActor = plan.panes[0] ? plan.panes[0].actorId : null;
 
   return (
-    <div className="pages-layer" role="region" aria-label="Cards">
+    <div className="pages-layer" ref={layerRef} role="region" aria-label="Cards">
       {plan.panes.map((pane) => {
         const card = cards[pane.card.type] || null;
         const state = cacheStates[pane.card.type] || 'unknown';

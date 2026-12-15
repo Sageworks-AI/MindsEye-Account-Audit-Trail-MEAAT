@@ -16,6 +16,8 @@ import { renderCard } from '../../../view/svg/slip.mjs';
 import { renderImpact } from '../../../view/svg/impact.mjs';
 import { getTheme } from '../../../view/svg/theme.mjs';
 
+const CPT_PER_PX = 75n;
+
 const THEMES = {
   light: getTheme('light'),
   dark: getTheme('dark'),
@@ -29,12 +31,15 @@ function themeNameFromDocument() {
 
 export function PageFrame({ actorId, level, rect, card, tier, error, onFocus, focused }) {
   const theme = THEMES[themeNameFromDocument()];
+  // The layout plan gives rects in cpt (BigInt, 75 cpt = 1 CSS px). The SVG
+  // is drawn for the pane's own size, at the origin; the frame is positioned
+  // in CSS pixels.
   const rectCpt = useMemo(() => ({
-    x: BigInt(rect.x) * 75n,
-    y: BigInt(rect.y) * 75n,
-    w: BigInt(rect.w) * 75n,
-    h: BigInt(rect.h) * 75n,
-  }), [rect.x, rect.y, rect.w, rect.h]);
+    x: 0n,
+    y: 0n,
+    w: BigInt(rect.w),
+    h: BigInt(rect.h),
+  }), [rect.w, rect.h]);
 
   const svg = useMemo(() => {
     if (!card) return null;
@@ -48,11 +53,12 @@ export function PageFrame({ actorId, level, rect, card, tier, error, onFocus, fo
     }
   }, [card, rectCpt, tier, theme]);
 
+  const px = (cpt) => `${Number(BigInt(cpt) / CPT_PER_PX)}px`;
   const style = {
-    left: `${rect.x}px`,
-    top: `${rect.y}px`,
-    width: `${rect.w}px`,
-    height: `${rect.h}px`,
+    left: px(rect.x),
+    top: px(rect.y),
+    width: px(rect.w),
+    height: px(rect.h),
   };
 
   return (
