@@ -29,7 +29,10 @@
     "emit:attention-css": "node scripts/emit-attention-css.mjs --force",
     "conduct": "node scripts/conduct.mjs build",
     "conduct:verify": "node scripts/conduct.mjs verify",
-    "test:conductor": "node scripts/conduct.mjs test"
+    "test:conductor": "node scripts/conduct.mjs test",
+    "taxi:week": "node sim/taxi/run.mjs week",
+    "taxi:verify": "node sim/taxi/run.mjs verify",
+    "taxi:run": "node sim/taxi/run.mjs run --forever"
   },
   "dependencies": {
     "react": "^18.3.1",
