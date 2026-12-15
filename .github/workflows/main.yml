@@ -27,3 +27,5 @@ jobs:
           if [ -f package-lock.json ]; then npm ci; else npm install; fi
       - name: Run the engine check
         run: node scripts/engine.mjs check
+      - name: Desktop app offline check
+        run: node desktop/scripts/check-offline.mjs

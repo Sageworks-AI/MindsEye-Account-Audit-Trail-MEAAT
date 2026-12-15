@@ -50,6 +50,9 @@ const AREA_RULES = [
   // Simulations built on the engine: may use the ledger core and the
   // journal store, nothing that draws or decides layout.
   ['sim',               { paths: ['core', 'store'], bare: [] }],
+  // Windows desktop shell: embeds the engine's server in Electron. May
+  // import the server (which brings the engine with it) and electron only.
+  ['desktop',           { paths: ['server'], bare: ['electron'] }],
   ['test',              'ANY'],
   ['scripts',           'ANY'],
 ];
