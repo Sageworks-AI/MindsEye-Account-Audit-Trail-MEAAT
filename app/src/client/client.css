@@ -55,3 +55,23 @@ button.cl-quiet { background: transparent; color: var(--cl-fg); border-color: va
   .cl-card { padding: 12px; border-radius: 8px; }
   .cl-actions button { flex: 1; }
 }
+
+/* Trace view */
+.cl-h { margin: 0 0 8px; }
+.cl-trace-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; align-items: end; }
+.cl-trace-form .cl-actions { margin-top: 0; }
+.cl-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0; font-size: 0.9em; }
+.cl-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.cl-trace { border: 1px solid var(--cl-line); border-left-width: 6px; border-radius: 8px; padding: 10px; margin: 12px 0; }
+.cl-trace h3 { margin: 0 0 8px; font-size: 1.05em; display: flex; align-items: center; gap: 8px; }
+.cl-badge { display: inline-block; min-width: 1.6em; text-align: center; color: #ffffff; border-radius: 4px; font-weight: 700; }
+.cl-trace-body { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.cl-graph { overflow-x: auto; }
+.cl-graph svg { width: 100%; max-width: 980px; min-width: 600px; height: auto; display: block; margin: 0 auto; }
+.cl-lane { fill: var(--cl-bg); stroke: var(--cl-line); }
+.cl-lane-title { fill: var(--cl-muted); font-size: 13px; font-weight: 600; }
+.cl-node { fill: var(--cl-card); }
+.cl-node-t { fill: var(--cl-fg); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cl-node-s { fill: var(--cl-muted); font-size: 11px; }
+.cl-steps { font-size: 0.9em; overflow-x: auto; }
+.cl-steps details { margin-top: 6px; }
