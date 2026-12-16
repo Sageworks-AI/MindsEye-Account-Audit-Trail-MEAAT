@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SageWorks AI · MEAAT</title>
+<meta name="description" content="MEAAT keeps a small business's books so that every amount traces back to the bank line it came from, and anyone can prove nothing was changed.">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<header class="top">
+  <span class="brand">SageWorks AI</span>
+  <nav aria-label="Site"><a href="./demo/">Demo</a><a href="https://github.com/Sageworks-AI/MindsEye-Account-Audit-Trail-MEAAT/blob/main/docs/client/SDK.md">Developers</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <p class="kicker">MEAAT · MindsEye Account Audit Trail</p>
+    <h1>Books for small businesses where every number traces back to where it came from, and anyone can prove nothing was changed.</h1>
+    <div class="cta">
+      <a class="button" href="./demo/">Try the demo</a>
+      <a class="link" href="https://github.com/Sageworks-AI/MindsEye-Account-Audit-Trail-MEAAT/blob/main/docs/client/SDK.md">For developers: the SDK</a>
+    </div>
+    <p class="note">The demo runs in your browser. No sign-up, and nothing you type leaves the page.</p>
+  </section>
+
+  <section class="clip" aria-labelledby="clip-h">
+    <h2 id="clip-h">Trace an amount</h2>
+    <p>A school's order at a Maun tuck shop: invoiced on the 4th, paid on the 21st. The trace shows both sides of each entry, the link between them, and that it all balances.</p>
+    <video src="./trace.webm" poster="./trace.png" controls muted loop playsinline width="1200" height="760">
+      <img src="./trace.png" alt="The trace view: two entries across the lanes, joined by their invoice number, with the reconciliation marked balanced.">
+    </video>
+  </section>
+
+  <section class="how">
+    <h2>What the demo shows</h2>
+    <ol>
+      <li><b>Import</b> a month of bank lines from a CSV. Every row becomes a balanced entry, or is listed with the reason it was not.</li>
+      <li><b>See the papers</b>: trial balance, balance sheet, income statement and cash flow, each with its own checks.</li>
+      <li><b>Trace</b> any amount through the books, colour by colour.</li>
+      <li><b>Export and verify</b>: a bundle with every entry's hash. Change one amount and verification fails.</li>
+    </ol>
+  </section>
+
+  <section class="next">
+    <h2>Coming next</h2>
+    <ul>
+      <li>VAT and tax add-on</li>
+      <li>Bank feeds</li>
+      <li>Users and permissions</li>
+      <li>Invoices</li>
+      <li>Payroll</li>
+    </ul>
+  </section>
+</main>
+<footer class="foot">SageWorks AI · amounts are kept in thebe and cents, never rounded floats.</footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+/* The guided-tour strip above the demo. Uses the user door's variables. */
+.dm-tour { max-width: 1100px; margin: 0 auto; padding: 10px 16px 0; font: 15px/1.4 system-ui, sans-serif; color: var(--cl-fg); }
+.dm-who { margin: 0 0 6px; }
+.dm-tour ol { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding-left: 0; list-style-position: inside; }
+.dm-tour a { color: var(--cl-accent); font-weight: 600; }

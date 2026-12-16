@@ -1,0 +1,98 @@
+name: Client deploy
+
+# Builds the in-browser demo and the SageWorks AI landing page
+# (npm run client:demo-build -> client/dist/) and publishes them to
+# Cloudflare Pages, separately from the engine's GitHub Pages site
+# (deploy.yml, untouched). It never runs scripts/engine.mjs.
+#
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN (with the
+# "Cloudflare Pages: Edit" permission) and CLOUDFLARE_ACCOUNT_ID. Optional
+# repository variable CLOUDFLARE_PAGES_PROJECT names the Pages project
+# (default "meaat-demo"; created on the first deploy if it does not exist).
+# Without the secrets, or on a pull request, the job uploads the built site
+# as an artifact and says so instead of deploying.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "client/**"
+      - "app/src/client/**"
+      - "server/routes/lib/**"
+      - "scripts/client/**"
+      - ".github/workflows/client-deploy.yml"
+  pull_request:
+    paths:
+      - "client/**"
+      - "app/src/client/**"
+      - "server/routes/lib/**"
+      - "scripts/client/**"
+      - ".github/workflows/client-deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: client-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+      PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'meaat-demo' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Build demo and landing page
+        run: npm run client:demo-build
+
+      - name: Upload the built site
+        uses: actions/upload-artifact@v4
+        with:
+          name: meaat-client-site
+          path: client/dist/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Explain why there is no deploy
+        if: env.HAS_CLOUDFLARE != 'true' || github.event_name == 'pull_request'
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            why="Pull requests build only; the site deploys when the change reaches main."
+          else
+            why="CLOUDFLARE_API_TOKEN and/or CLOUDFLARE_ACCOUNT_ID are not set, so nothing was deployed."
+          fi
+          echo "::notice title=Client deploy skipped::$why The built site is attached to this run as the artifact meaat-client-site."
+          {
+            echo "## Client deploy: skipped"
+            echo ""
+            echo "$why"
+            echo ""
+            echo "The built demo and landing page are attached to this run as the artifact **meaat-client-site**."
+            echo "Download it, unzip, and open it with any static server (for example \`npx serve\`)."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Deploy to Cloudflare Pages
+        if: env.HAS_CLOUDFLARE == 'true' && github.event_name != 'pull_request'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@3 pages project create "$PAGES_PROJECT" --production-branch=main >/dev/null 2>&1 \
+            && echo "Created Cloudflare Pages project $PAGES_PROJECT" \
+            || echo "Using Cloudflare Pages project $PAGES_PROJECT"
+          npx --yes wrangler@3 pages deploy client/dist --project-name="$PAGES_PROJECT" --branch=main --commit-dirty=true | tee "$RUNNER_TEMP/deploy.txt"
+          url=$(grep -Eo 'https://[a-zA-Z0-9.-]+\.pages\.dev' "$RUNNER_TEMP/deploy.txt" | tail -n 1)
+          {
+            echo "## Client deploy: published"
+            echo ""
+            echo "- This deployment: ${url:-see the log above}"
+            echo "- Site: https://$PAGES_PROJECT.pages.dev (landing page), https://$PAGES_PROJECT.pages.dev/demo/ (demo)"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=Client deploy::Published to https://$PAGES_PROJECT.pages.dev"
