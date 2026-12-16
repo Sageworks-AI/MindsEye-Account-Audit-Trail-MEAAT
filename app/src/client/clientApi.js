@@ -20,4 +20,6 @@ export const clientApi = {
   cards: (params) => call('GET', `/api/cards?${q(params)}`),
   trace: (params) => call('GET', `/api/trace?${q(params)}`),
   exportJson: (params) => call('GET', `/api/export?${q({ format: 'json', ...params })}`),
+  exportBundle: (params = {}) => call('GET', `/api/export?${q({ format: 'bundle', ...params })}`),
+  importCsv: (body) => call('POST', '/api/import/csv', body),
 };

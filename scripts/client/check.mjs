@@ -12,6 +12,7 @@ const JOBS = [
   ['Client tests', process.execPath, ['scripts/client/run-tests.mjs']],
   ['App build', npm, ['run', 'build']],
   ['Client pages build', npm, ['run', 'client:build']],
+  ['Demo + landing build', npm, ['run', 'client:demo-build']],
 ];
 
 const rows = [];

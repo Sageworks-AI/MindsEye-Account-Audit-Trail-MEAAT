@@ -567,3 +567,9 @@ people use it through the app. Both call the engine and neither changes it. Ever
 `client/`, `app/src/client/`, `docs/client/`, `test/client/` and `scripts/client/`, and the
 **Client** workflow (`.github/workflows/client.yml`) checks it without running the engine check.
 `npm run client:check` runs the same jobs locally; `npm run client:guard` proves no engine path changed.
+
+**Try it:** `npm run client:demo-build` builds the in-browser demo (a Maun tuck shop: import its bank
+statement, see the papers, trace an amount, export and verify) and the SageWorks AI landing page into
+`client/dist/`. It runs with no server. The **Client deploy** workflow publishes it to Cloudflare Pages
+when `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are set; otherwise it attaches the built site
+to the run. See [docs/client/DEMO.md](docs/client/DEMO.md).

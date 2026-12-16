@@ -98,6 +98,8 @@ jobs:
       - run: npm run build
       - name: Build the client pages (app/dist/client)
         run: npm run client:build
+      - name: Build the demo and landing page (client/dist)
+        run: npm run client:demo-build
 
   board:
     name: MEAAT client check

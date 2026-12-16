@@ -1,0 +1,6 @@
+# The root .gitignore ignores any "site/" folder (the engine's generated
+# GitHub Pages site). The client landing page lives in client/site/ and is
+# source, so re-include it here.
+!site/
+# Built demo + landing page (npm run client:demo-build).
+dist/
