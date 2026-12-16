@@ -57,8 +57,8 @@ jobs:
           else
             base="HEAD~1"
           fi
-          node scripts/client/guard.mjs --base "$base" | tee guard.txt
-          { echo '### Guard'; echo; echo '```'; cat guard.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          node scripts/client/guard.mjs --base "$base" | tee "$RUNNER_TEMP/guard.txt"
+          { echo '### Guard'; echo; echo '```'; cat "$RUNNER_TEMP/guard.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
   boundaries:
     name: Client boundaries
