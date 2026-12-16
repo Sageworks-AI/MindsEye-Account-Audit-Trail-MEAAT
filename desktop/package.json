@@ -1,0 +1,128 @@
+{
+  "name": "meaat-desktop",
+  "productName": "MEAAT",
+  "version": "0.1.0",
+  "description": "MEAAT offline desktop app for Windows 10",
+  "private": true,
+  "type": "module",
+  "main": "main.mjs",
+  "author": "Sageworks AI",
+  "scripts": {
+    "start": "electron .",
+    "icon": "node scripts/make-icon.mjs",
+    "dist": "node scripts/make-icon.mjs && electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "ai.sageworks.meaat",
+    "productName": "MEAAT",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.mjs",
+      "seed.mjs",
+      "preload.cjs",
+      "splash/**",
+      "welcome/**",
+      "cpp-status/**",
+      "assets/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../app/dist",
+        "to": "app/dist"
+      },
+      {
+        "from": "../server",
+        "to": "server"
+      },
+      {
+        "from": "../core",
+        "to": "core"
+      },
+      {
+        "from": "../space",
+        "to": "space",
+        "filter": [
+          "**/*",
+          "!cpp/build/**"
+        ]
+      },
+      {
+        "from": "../attention",
+        "to": "attention",
+        "filter": [
+          "**/*",
+          "!cpp/build/**"
+        ]
+      },
+      {
+        "from": "../bridge",
+        "to": "bridge"
+      },
+      {
+        "from": "../resolve",
+        "to": "resolve"
+      },
+      {
+        "from": "../store",
+        "to": "store"
+      },
+      {
+        "from": "../sequencer",
+        "to": "sequencer"
+      },
+      {
+        "from": "../view",
+        "to": "view"
+      },
+      {
+        "from": "../demo",
+        "to": "demo"
+      },
+      {
+        "from": "../package.json",
+        "to": "package.json"
+      },
+      {
+        "from": "build/cpp-report.json",
+        "to": "cpp-report.json"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "MEAAT"
+    },
+    "portable": {
+      "artifactName": "MEAAT-${version}-portable.exe"
+    },
+    "publish": null,
+    "asar": false
+  }
+}

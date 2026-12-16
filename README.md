@@ -145,6 +145,11 @@ To build the same site locally:
 npm run build && npm run system:run && npm run site
 ```
 
+## Windows desktop app
+
+An offline Windows 10 desktop app (Electron shell around the same engine, branded boot, C++ status panel) lives in
+[`desktop/`](desktop/README.md). Build it on Windows with `powershell -ExecutionPolicy Bypass -File desktop\build.ps1`.
+
 ## Report contents
 
 `out/report.html` is a single self-contained file (inline SVG, inline CSS,
