@@ -1,0 +1,27 @@
+name: MEAAT setup
+description: >-
+  Shared setup for MEAAT jobs. The caller checks out the repository first.
+  Sets up Node 20 (npm cache) and Python 3.12, optionally installs the C++
+  build tools for the optional twins, then runs npm ci.
+inputs:
+  install-cpp-tools:
+    description: Install cmake and build-essential for the optional C++ twins.
+    required: false
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+        cache: npm
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install build tools for the optional C++ twins
+      if: inputs.install-cpp-tools == 'true'
+      shell: bash
+      run: sudo apt-get update && sudo apt-get install -y cmake build-essential
+    - name: Install dependencies
+      shell: bash
+      run: npm ci

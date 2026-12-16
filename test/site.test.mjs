@@ -34,7 +34,7 @@ function withSite(opts, fn) {
 
 test('site: builds every page and copies the taxi week-1 files', () => {
   withSite({ board: BOARD, run: RUN }, (out, pages) => {
-    assert.deepEqual(pages, ['index.html', 'report.html', 'taxi/index.html', 'taxi/weeks.html', 'run.html']);
+    assert.deepEqual(pages, ['index.html', 'report.html', 'taxi/index.html', 'taxi/weeks.html', 'run.html', 'sourcing.html']);
     for (const p of pages) assert.ok(existsSync(join(out, p)), p);
     assert.ok(existsSync(join(out, '.nojekyll')));
     assert.ok(existsSync(join(out, 'taxi', 'week-1', 'journal.jsonl')));
@@ -42,6 +42,17 @@ test('site: builds every page and copies the taxi week-1 files', () => {
     assert.match(taxi, /P15,020\.00/, 'week-1 shared fares');
     assert.match(taxi, /Gaborone Bus Rank/);
     assert.doesNotMatch(taxi, /class="fail"/);
+  });
+});
+
+test('site: the Sourcing page shows slot subtotals, Unplaced and is in the nav', () => {
+  withSite({ board: BOARD, run: RUN }, (out) => {
+    const src = readFileSync(join(out, 'sourcing.html'), 'utf8');
+    assert.match(src, /Subtotal 2026-01<\/b>/);
+    assert.match(src, /BWP 2214\.50/);
+    assert.match(src, /Unplaced \(3\)/);
+    assert.match(src, /bank-statement\.csv:7#3/);
+    assert.match(readFileSync(join(out, 'index.html'), 'utf8'), /href="sourcing\.html">Sourcing</);
   });
 });
 
