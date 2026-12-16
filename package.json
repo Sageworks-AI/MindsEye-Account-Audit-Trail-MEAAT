@@ -40,7 +40,9 @@
     "client:test": "node scripts/client/run-tests.mjs",
     "client:check": "node scripts/client/check.mjs",
     "client:verify-export": "node client/export/verify.mjs",
-    "client:http-doc": "node scripts/client/gen-http-doc.mjs"
+    "client:http-doc": "node scripts/client/gen-http-doc.mjs",
+    "client:build": "vite build --config client/app/vite.config.mjs",
+    "client:dev": "vite --config client/app/vite.config.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
