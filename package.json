@@ -38,7 +38,8 @@
     "client:guard": "node scripts/client/guard.mjs",
     "client:boundaries": "node scripts/client/check-client-boundaries.mjs",
     "client:test": "node scripts/client/run-tests.mjs",
-    "client:check": "node scripts/client/check.mjs"
+    "client:check": "node scripts/client/check.mjs",
+    "client:verify-export": "node client/export/verify.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
