@@ -1,0 +1,7 @@
+Date,Description,Debit,Credit
+02/04/2026,Takings,,400.00
+31/04/2026,Impossible date,,100.00
+05/04/2026,Not a number,abc,
+06/04/2026,No amount at all,,
+07/04/2026,Zero value,0.00,
+08/04/2026,Fuel,120.00,
