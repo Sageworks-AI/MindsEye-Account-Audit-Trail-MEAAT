@@ -559,3 +559,11 @@ to disk.
 
 MIT. See `LICENSE`. This project builds on ideas and a client skeleton
 from MindsEye (MIT, (c) 2025 Thabiwa).
+
+## Client layer
+
+"Client" means access to the engine. There are two doors: developers call it like an API (SDK), and
+people use it through the app. Both call the engine and neither changes it. Everything lives in
+`client/`, `app/src/client/`, `docs/client/`, `test/client/` and `scripts/client/`, and the
+**Client** workflow (`.github/workflows/client.yml`) checks it without running the engine check.
+`npm run client:check` runs the same jobs locally; `npm run client:guard` proves no engine path changed.
