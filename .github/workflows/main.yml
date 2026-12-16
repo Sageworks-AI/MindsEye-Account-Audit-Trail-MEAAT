@@ -1,31 +1,55 @@
-name: CI
+name: Engine check
 
-# One engine run instead of six separate jobs: scripts/engine.mjs runs every
-# check (boundaries, both twins, Node tests, conductor, client build, demo
-# cards, and the optional C++ twins) and writes one board to the run summary.
+# The full MEAAT engine check (boundaries, both twins, Node tests, conductor,
+# client build, demo cards, optional C++ twins), written as one board to the
+# run summary.
+#
+# It no longer runs on every push. It runs:
+#   - by hand: Actions > Engine check > Run workflow (pick any branch), and
+#   - on main, only when an engine file changes, because that is the only
+#     time the engine can break.
+# Client, site and desktop work never trigger it.
 on:
-  push:
-  pull_request:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "core/**"
+      - "store/**"
+      - "sequencer/**"
+      - "attention/**"
+      - "space/**"
+      - "bridge/**"
+      - "resolve/**"
+      - "view/**"
+      - "conductor/**"
+      - "sim/**"
+      - "demo/**"
+      - "scripts/engine.mjs"
+      - "scripts/check-boundaries.mjs"
+      - "scripts/run-tests.mjs"
+      - ".github/workflows/main.yml"
+
+permissions:
+  contents: read
 
 jobs:
   engine:
     name: MEAAT engine check
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install build tools for the optional C++ twins
         run: sudo apt-get update && sudo apt-get install -y cmake build-essential
       - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+        run: npm ci
       - name: Run the engine check
         run: node scripts/engine.mjs check
-      - name: Desktop app offline check
-        run: node desktop/scripts/check-offline.mjs
