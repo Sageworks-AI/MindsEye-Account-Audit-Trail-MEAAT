@@ -38,6 +38,7 @@ import { events as eventsRoute, eventsStats } from './routes/events.mjs';
 import { listTrails, getTrail, putTrail } from './routes/trails.mjs';
 import { verify as verifyRoute } from './routes/verify.mjs';
 import { strip as stripRoute } from './routes/strip.mjs';
+import { postImportCsv } from './routes/import.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -108,6 +109,7 @@ export function createServer(opts = {}) {
   router.put('/api/trails', (req, res) => putTrail(req, res, ctx));
   router.post('/api/verify', (req, res) => verifyRoute(req, res, ctx));
   router.get('/api/strip', (req, res) => stripRoute(req, res, ctx));
+  router.post('/api/import/csv', (req, res) => postImportCsv(req, res, ctx));
   router.get('/api/stream', (req, res) => stream.handle(req, res));
 
   const server = httpCreateServer(async (req, res) => {
