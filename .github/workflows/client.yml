@@ -1,0 +1,124 @@
+name: Client
+
+# The client layer's own check. The engine check (main.yml) proves the
+# engine works and keeps running exactly as before; this workflow proves the
+# client layer did not touch the engine and that a person can still use the
+# system. It never runs scripts/engine.mjs.
+on:
+  pull_request:
+    paths:
+      - "client/**"
+      - "app/src/client/**"
+      - "server/routes/**"
+      - "server/router.mjs"
+      - "server/index.mjs"
+      - "test/client/**"
+      - "scripts/client/**"
+      - "docs/client/**"
+      - ".github/workflows/client*.yml"
+  push:
+    paths:
+      - "client/**"
+      - "app/src/client/**"
+      - "server/routes/**"
+      - "server/router.mjs"
+      - "server/index.mjs"
+      - "test/client/**"
+      - "scripts/client/**"
+      - "docs/client/**"
+      - ".github/workflows/client*.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    name: Guard (no protected path changed)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Diff against the base and check every changed path
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="origin/${{ github.base_ref }}"
+          elif [ "${{ github.ref_name }}" != "main" ]; then
+            base="origin/main"
+          elif [ -n "${{ github.event.before }}" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            base="${{ github.event.before }}"
+          else
+            base="HEAD~1"
+          fi
+          node scripts/client/guard.mjs --base "$base" | tee guard.txt
+          { echo '### Guard'; echo; echo '```'; cat guard.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  boundaries:
+    name: Client boundaries
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/client/check-client-boundaries.mjs
+
+  tests:
+    name: Client tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: node scripts/client/run-tests.mjs
+
+  build:
+    name: App build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+  board:
+    name: MEAAT client check
+    runs-on: ubuntu-latest
+    needs: [guard, boundaries, tests, build]
+    if: always()
+    steps:
+      - name: Board
+        shell: bash
+        run: |
+          r() { case "$1" in success) echo PASS;; skipped) echo SKIPPED;; *) echo "FAIL ($1)";; esac; }
+          {
+            echo "## MEAAT client check"
+            echo
+            echo "| Job | Result |"
+            echo "|---|---|"
+            echo "| Guard (no protected path changed) | $(r '${{ needs.guard.result }}') |"
+            echo "| Client boundaries | $(r '${{ needs.boundaries.result }}') |"
+            echo "| Client tests | $(r '${{ needs.tests.result }}') |"
+            echo "| App build | $(r '${{ needs.build.result }}') |"
+            echo
+            echo "The engine check is its own workflow (CI / main.yml) and is not run here."
+          } >> "$GITHUB_STEP_SUMMARY"
+          for x in '${{ needs.guard.result }}' '${{ needs.boundaries.result }}' '${{ needs.tests.result }}' '${{ needs.build.result }}'; do
+            [ "$x" = success ] || exit 1
+          done
