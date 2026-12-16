@@ -2,9 +2,11 @@
 // /client/ as its own page, next to the existing workspace at /.
 import React, { useEffect, useState } from 'react';
 import EntryFlow from './EntryFlow.jsx';
+import TraceView from './TraceView.jsx';
 
 const TABS = [
   { id: 'record', label: 'Record', render: () => <EntryFlow /> },
+  { id: 'trace', label: 'Trace', render: (hash) => <TraceView key={hash} /> },
 ];
 
 function tabFromHash() {
@@ -14,8 +16,9 @@ function tabFromHash() {
 
 export default function ClientApp() {
   const [tab, setTab] = useState(tabFromHash());
+  const [hash, setHash] = useState(window.location.hash);
   useEffect(() => {
-    const on = () => setTab(tabFromHash());
+    const on = () => { setTab(tabFromHash()); setHash(window.location.hash); };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
@@ -31,7 +34,7 @@ export default function ClientApp() {
           <a href="/">Workspace</a>
         </nav>
       </header>
-      <main>{current.render()}</main>
+      <main>{current.render(hash)}</main>
     </div>
   );
 }

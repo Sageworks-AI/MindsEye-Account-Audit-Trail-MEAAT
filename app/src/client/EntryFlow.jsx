@@ -67,6 +67,7 @@ export default function EntryFlow() {
         </ul>
         <div className="cl-actions">
           <button type="button" onClick={again}>Record another</button>
+          <a className="cl-link" href={`#trace/${result.entry.seq}`}>Trace this amount</a>
         </div>
       </section>
     );
