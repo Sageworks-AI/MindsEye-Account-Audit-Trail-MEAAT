@@ -1,0 +1,87 @@
+name: Windows desktop app
+
+# Builds the MEAAT offline Windows app (Electron) on a real Windows machine
+# and attaches the portable .exe and the installer to the run.
+#
+# Same packaging as desktop\build.ps1, minus two steps:
+#   - no engine tests (that's the Engine check workflow's job), and
+#   - no native C++ twins: the app uses the JavaScript twins, and a short
+#     cpp-report.json says so.
+#
+# Runs by hand, and on main when the desktop app or the client changes.
+# Download: open the run > Artifacts > meaat-windows.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "desktop/**"
+      - "app/**"
+      - "server/**"
+      - ".github/workflows/desktop.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Build MEAAT for Windows
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            desktop/package-lock.json
+
+      - name: Install the engine dependencies
+        run: npm ci
+
+      - name: Build the client
+        run: npm run build
+
+      - name: Write the C++ report (JavaScript twins in use)
+        shell: bash
+        run: |
+          mkdir -p desktop/build
+          node -e "require('fs').writeFileSync('desktop/build/cpp-report.json', JSON.stringify({generatedAt:new Date().toISOString(),compiler:'not built in CI',cmake:null,note:'Built by GitHub Actions; native C++ twins are not built here.',twinInUse:'JavaScript twins (authoritative)',targets:[]},null,2))"
+
+      - name: Make the app icon
+        run: node desktop/scripts/make-icon.mjs
+
+      - name: Install the desktop dependencies
+        working-directory: desktop
+        run: npm ci
+
+      - name: Package the Windows app
+        working-directory: desktop
+        run: npx electron-builder --win --publish never
+
+      - name: Upload the app
+        uses: actions/upload-artifact@v4
+        with:
+          name: meaat-windows
+          path: |
+            desktop/dist/*.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Summary
+        shell: bash
+        run: |
+          {
+            echo "## MEAAT for Windows"
+            echo
+            echo "| File | Bytes |"
+            echo "| --- | ---: |"
+            for f in desktop/dist/*.exe; do echo "| $(basename "$f") | $(stat -c %s "$f" 2>/dev/null || wc -c < "$f") |"; done
+            echo
+            echo "Download from **Artifacts > meaat-windows**. Unsigned, so SmartScreen may warn: More info > Run anyway."
+          } >> "$GITHUB_STEP_SUMMARY"
