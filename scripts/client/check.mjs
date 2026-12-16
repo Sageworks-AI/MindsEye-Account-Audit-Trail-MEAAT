@@ -11,6 +11,7 @@ const JOBS = [
   ['Client boundaries', process.execPath, ['scripts/client/check-client-boundaries.mjs']],
   ['Client tests', process.execPath, ['scripts/client/run-tests.mjs']],
   ['App build', npm, ['run', 'build']],
+  ['Client pages build', npm, ['run', 'client:build']],
 ];
 
 const rows = [];

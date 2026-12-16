@@ -94,6 +94,8 @@ export function checkClientFile(relPath, source) {
     }
     const pkg = spec.startsWith('@') ? spec.split('/').slice(0, 2).join('/') : spec.split('/')[0];
     if (area.bare.includes(pkg)) continue;
+    // The user door's build config (client/app/vite.config.mjs) may use Vite.
+    if (/^client\/app\/vite\.config\.m?js$/.test(relPath) && (pkg === 'vite' || pkg === '@vitejs/plugin-react')) continue;
     out.push(`${relPath}: bare import "${spec}" is not allowed from ${areaName}/`);
   }
   return out;
