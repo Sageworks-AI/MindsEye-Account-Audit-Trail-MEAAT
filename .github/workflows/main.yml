@@ -40,16 +40,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: ./.github/actions/meaat-setup
         with:
-          node-version: 20
-          cache: npm
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install build tools for the optional C++ twins
-        run: sudo apt-get update && sudo apt-get install -y cmake build-essential
-      - name: Install dependencies
-        run: npm ci
+          install-cpp-tools: true
       - name: Run the engine check
         run: node scripts/engine.mjs check
