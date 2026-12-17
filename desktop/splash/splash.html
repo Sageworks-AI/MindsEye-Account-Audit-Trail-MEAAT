@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'">
+<title>MEAAT</title>
+<link rel="stylesheet" href="splash.css">
+</head>
+<body>
+<main id="stage" aria-live="polite">
+  <section class="card" id="card-sageworks" data-card="sageworks">
+    <img src="../assets/branding/sageworks-ai.png" alt="SAGEWORKS AI" data-fallback="sageworks-ai.png">
+  </section>
+  <section class="card credits" id="card-credits" data-card="credits">
+    <p class="line1">PEACE THABIWA AND GIFT THABIWA</p>
+    <p class="line2">SAGEWORKS AI MINDSEYE DIVISION PRESENTS</p>
+  </section>
+  <section class="card" id="card-meaat" data-card="meaat">
+    <img src="../assets/branding/meaat.png" alt="MEAAT" data-fallback="meaat.png">
+  </section>
+  <section class="card error" id="card-error" data-card="error">
+    <h1>MEAAT could not start</h1>
+    <pre id="error-text"></pre>
+    <a class="button" href="meaat-action://open-data-folder">Open data folder</a>
+    <a class="button quiet" href="meaat-action://close">Close</a>
+  </section>
+</main>
+<script src="splash.js"></script>
+</body>
+</html>

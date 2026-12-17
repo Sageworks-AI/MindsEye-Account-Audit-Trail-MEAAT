@@ -1,5 +1,25 @@
 # Mind's Eye Account Audit Trail (MEAAT)
 
+**Books for small businesses where every number traces back to where it came from, and anyone can prove nothing was changed.**
+A SageWorks AI project.
+
+| | Link |
+|---|---|
+| Landing page | https://sageworks-ai.github.io/MindsEye-Account-Audit-Trail-MEAAT/ |
+| Live demo (runs in your browser, no sign-up) | https://sageworks-ai.github.io/MindsEye-Account-Audit-Trail-MEAAT/demo/ |
+| Engine pages (board, statements, demo report) | https://sageworks-ai.github.io/MindsEye-Account-Audit-Trail-MEAAT/engine/ |
+| Gaborone taxi business, run on week by week | https://sageworks-ai.github.io/MindsEye-Account-Audit-Trail-MEAAT/engine/taxi/weeks.html |
+| For developers: the SDK | [docs/client/SDK.md](docs/client/SDK.md) |
+
+**In the demo:** a Maun tuck shop. You import its bank statement, read its balance sheet, income statement and cash flow, and trace one amount through the books in colour, with the debit and credit sides shown together. Then you export the books as JSON and CSV with a proof hash, and verify that nothing was changed.
+
+**Why it's different:**
+- Every entry must balance before it's saved.
+- The entries form a hash chain.
+- Mistakes are reversed, never edited.
+- Every statement checks itself. For example, the balance sheet checks that assets = liabilities + equity.
+- Your data leaves with you, in files you can verify offline.
+
 An enclosed, offline-capable accounting system whose interface is a split
 screen of "state cards" (balance sheet, cash flow, receipt, and so on) drawn
 as SVG slips. Three data layers: an append-only **Journal** (financial truth),
@@ -127,23 +147,52 @@ Server options: `--port N`, `--host H` (default `127.0.0.1`), `--data DIR`
 (default `./data` or `$DATA_DIR`), `--production`. `npm start` implies
 `--production`.
 
+## Workflows (GitHub Actions)
+
+Each workflow has a single job. The engine check no longer runs on every push.
+
+| Workflow | File | When it runs | What it does |
+|---|---|---|---|
+| **Engine check** | `main.yml` | By hand (Actions > Engine check > Run workflow), or on `main` when an engine file changes | Runs the full engine board: boundaries, both twins, Node tests, conductor, client build, demo cards and the optional C++ twins. Run it when something seems broken. |
+| **Deploy site** | `deploy.yml` | Every push to `main`, or by hand | Builds and publishes the GitHub Pages site. It doesn't run the engine check. |
+| **Client** | `client.yml` | Pull requests and pushes that touch client paths | Runs the guard (no engine path changed), client boundaries, client tests and the app build. It doesn't run the engine check. |
+| **Client deploy** | `client-deploy.yml` | Pushes to `main` that touch client paths | Optional second home for the demo on Cloudflare Pages. It needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets. Without them, it attaches the built site to the run instead. |
+| **Windows desktop app** | `desktop.yml` | By hand, or on `main` when `desktop/`, `app/` or `server/` change | Builds the Windows app on `windows-latest` and attaches the portable `.exe` and the installer as the `meaat-windows` artifact. |
+| **Repair file layout** | `repair-layout.yml` | By hand | Moves files that were saved under the wrong name. |
+
+Each branch runs its own copy of these files. An old branch still carries the old copies, so it still runs the engine check on every push. Delete branches once they're merged.
+
 ## Deployment
 
-`.github/workflows/deploy.yml` shows the system running and deploys a static HTML site to GitHub Pages:
+The live site is GitHub Pages, built by `deploy.yml`:
 
-1. **Engine check.** Every check on one board; a failing required check stops the run.
-2. **Client build.** `npm run build`.
-3. **System run.** `npm run system:run` boots the production server on a fresh journal, seeds it, serves the client, queries the API (all card checks must pass), verifies the hash chain, restarts on the same journal (the head hash must survive), and runs the Gaborone taxi simulation (`sim/taxi`) in perpetual mode, including a resume.
-4. **Site.** `npm run site` builds `site/`: the engine board, taxi week 1 (time blocks and statements), the taxi business run on for 12 weeks, the system-run transcript, and the demo report. Pages are self-contained (inline CSS, no network) and use relative links.
-5. **Deploy.** From `main` only, to GitHub Pages. On other branches the site is attached to the run as the `github-pages` artifact.
+```
+/            SageWorks AI landing page        (client/dist, from npm run client:demo-build)
+/demo/       in-browser demo, no server        (client/dist/demo)
+/engine/     engine pages: taxi week 1, taxi run-on, demo report  (scripts/build-site.mjs --out site/engine)
+```
 
 One-time setup: **Settings > Pages > Build and deployment > Source: GitHub Actions**.
 
 To build the same site locally:
 
 ```
-npm run build && npm run system:run && npm run site
+npm ci
+npm run build
+node scripts/build-site.mjs --out site/engine --weeks 12
+npm run client:demo-build && cp -r client/dist/. site/
 ```
+
+The system-run transcript (`npm run system:run`) and the engine board are no longer part of every deploy. Run them yourself, or use the Engine check workflow.
+
+## Windows desktop app
+
+An offline Windows 10 desktop app lives in [`desktop/`](desktop/README.md). It's an Electron shell around the same engine, with a branded boot screen and a C++ status panel. It starts its own server on `127.0.0.1` and works fully offline. There are two ways to get it:
+
+- **CI:** run the **Windows desktop app** workflow, then download `meaat-windows` from the run's Artifacts. The CI build skips the engine tests and the native C++ twins, so it uses the JavaScript twins.
+- **Locally on Windows:** `powershell -ExecutionPolicy Bypass -File desktop\build.ps1`. This runs the engine tests, tries the C++ twins, then packages the app.
+
+The app isn't code-signed, so SmartScreen may warn the first time you run it. Choose "More info", then "Run anyway".
 
 ## Report contents
 
@@ -559,3 +608,40 @@ to disk.
 
 MIT. See `LICENSE`. This project builds on ideas and a client skeleton
 from MindsEye (MIT, (c) 2025 Thabiwa).
+
+## Client layer
+
+"Client" means access to the engine. There are two doors: developers call it like an API (SDK), and
+people use it through the app. Both call the engine and neither changes it. Everything lives in
+`client/`, `app/src/client/`, `docs/client/`, `test/client/` and `scripts/client/`, and the
+**Client** workflow (`.github/workflows/client.yml`) checks it without running the engine check.
+`npm run client:check` runs the same jobs locally; `npm run client:guard` proves no engine path changed.
+
+**Try it:** `npm run client:demo-build` builds the in-browser demo (a Maun tuck shop: import its bank
+statement, see the papers, trace an amount, export and verify) and the SageWorks AI landing page into
+`client/dist/`. It runs with no server. It's live on GitHub Pages (see the links at the top). The **Client deploy**
+workflow can also publish it to Cloudflare Pages if `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are set.
+See [docs/client/DEMO.md](docs/client/DEMO.md).
+
+What the client layer adds, all built without touching the engine:
+
+| Piece | Where | What it does |
+|---|---|---|
+| Guard | `scripts/client/guard.mjs` | Fails any client change that touches an engine path. |
+| CSV onboarding | `client/import/`, `POST /api/import/csv` | Imports a bank statement. Each row becomes a balanced draft and is posted through the engine. Rows the engine rejects are listed, never dropped. Preview mode posts nothing. |
+| Export | `client/export/`, `GET /api/export` | Exports the books as JSON and CSV, or as a bundle with a `manifest.json` (SHA-256 of each file and the ledger head). `npm run client:verify-export <file>` re-checks the chain offline. |
+| SDK | `client/sdk/`, [docs/client/SDK.md](docs/client/SDK.md) | A zero-dependency client for developers who plug MEAAT in like an API. |
+| Entry flow | `app/src/client/` | Three steps: set the time, set the amount, pick what it is. It shows the debit and credit lines before posting. |
+| Trace view | `app/src/client/` | Pick an amount and a period, and see the flow through Assets, Liabilities, Equity, Income and Expenses in colour. Both sides of each entry are always shown, and the trace says whether it reconciles. |
+| Demo and landing page | `client/demo/`, `client/site/` | The Maun tuck shop demo and the SageWorks AI page. |
+
+## Roadmap
+
+These are the gaps against the accounting software common in Botswana and southern Africa (Sage Pastel and Business Cloud, Xero, QuickBooks, Zoho Books, and the open-source Odoo and Akaunting). MEAAT is already ahead on ledger integrity and on how visible its audit trail is.
+
+1. **Account sourcing.** A richer CSV and bank-statement reader with tags, time labels, slots and staging, run twice and compared byte for byte to prove the result is the same. It's built on the unmerged branch `feat/account-sourcing-mvp`, together with `system-run.yml` and the `meaat-setup` action from `ci/system-run-workflows`. Merge it into `main` by hand. It overlaps `scripts/check-boundaries.mjs`, `scripts/build-site.mjs` and `test/site.test.mjs`. Then trim its workflow so it doesn't run the engine check on every push.
+2. **VAT and tax add-on.** Optional, off by default, set by the user. The person sets their own VAT rate and VAT accounts. The add-on splits an amount into net and VAT lines before posting. It lives in `client/addons/vat/` and never touches the engine.
+3. **Users and permissions.** Logins, roles, and who may post or approve. Today the server binds `127.0.0.1` only.
+4. **Bank feeds, invoices and bills, payroll.** Business features to add after the developer launch.
+5. **Audit-trail Claude skills.** Skills to post a balanced entry, trace an amount, and export and verify. They'd ship with the demo as a plugin, from this repo.
+6. **Launch.** A 15-second social clip of the trace view ([docs/client/DEMO.md](docs/client/DEMO.md)), then Product Hunt.

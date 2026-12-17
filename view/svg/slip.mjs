@@ -14,12 +14,11 @@
 // applied to the text (that is the pane's job in the browser).
 
 import { escapeXml, cptToPt, rect, line, text, group, svg } from './primitives.mjs';
-import { textWidth, wrap, truncateWithEllipsis, amountColumnWidth } from './text.mjs';
+import { wrap, truncateWithEllipsis, amountColumnWidth } from './text.mjs';
 
 const PAD_X = 1400n;       // 14 pt
 const PAD_Y = 1400n;
 const ROW_H = 1200n;       // 12 pt
-const HEADER_H = 2000n;
 const CHECK_ROW_H = 1000n;
 const RULE_THICK = 40n;    // 0.4 pt
 
@@ -190,8 +189,11 @@ export function renderCard(card, rectCpt, tier, theme) {
   const children = [];
 
   // ---- Header ----
+  // Header: title, then two caption lines, each on its own baseline. The
+  // header height follows the fonts so the first section never overlaps it.
+  const headerH = fontSizeTitle + fontSizeCaption * 4n;
   children.push(rect({
-    x: inner.x, y: inner.y, w: inner.w, h: HEADER_H,
+    x: inner.x, y: inner.y, w: inner.w, h: headerH,
     attrs: { fill: 'transparent' },
   }));
   children.push(text({
@@ -207,7 +209,7 @@ export function renderCard(card, rectCpt, tier, theme) {
   }));
   const header = headerLine(card, theme);
   children.push(text({
-    x: inner.x, y: inner.y + fontSizeTitle + fontSizeCaption * 2n,
+    x: inner.x, y: inner.y + fontSizeTitle + (fontSizeCaption * 3n) / 2n,
     content: header.period,
     attrs: {
       'font-family': font.family,
@@ -226,7 +228,7 @@ export function renderCard(card, rectCpt, tier, theme) {
   }));
 
   // ---- Sections ----
-  let y = inner.y + HEADER_H + fontSizeHeading;
+  let y = inner.y + headerH + fontSizeHeading;
   for (const section of card.sections) {
     children.push(text({
       x: inner.x, y,
@@ -239,7 +241,7 @@ export function renderCard(card, rectCpt, tier, theme) {
       },
       title: section.label,
     }));
-    y += ROW_H;
+    y += fontSizeHeading / 2n + ROW_H;
 
     if (showRows) {
       for (const row of section.rows) {
@@ -275,13 +277,13 @@ export function renderCard(card, rectCpt, tier, theme) {
           const isNumeric = typeof amt === 'number';
           const content = isNumeric ? formatMinor(amt, cur.exponent) : '';
           children.push(text({
-            x: colX[k] + colWidths[k] - textWidth(content, fontSizeBody, { mono: true }),
+            x: colX[k] + colWidths[k],
             y,
             content,
             attrs: {
               'font-family': font.monospace,
               'font-size': `${cptToPt(fontSizeBody)}pt`,
-              'text-anchor': 'start',
+              'text-anchor': 'end',
               fill: theme.fg,
             },
           }));
@@ -290,9 +292,13 @@ export function renderCard(card, rectCpt, tier, theme) {
       }
     }
 
-    // Rule above the total.
+    // Rule above the total, in the gap between the last row's descenders
+    // and the total's cap height (amounts are right-aligned with
+    // text-anchor end, so no width estimate can push them past the edge).
+    y += fontSizeBody / 4n;
+    const ruleY = y - fontSizeBody;
     children.push(line({
-      x1: inner.x, y1: y - RULE_THICK, x2: inner.x + inner.w, y2: y - RULE_THICK,
+      x1: inner.x, y1: ruleY, x2: inner.x + inner.w, y2: ruleY,
       attrs: { stroke: theme.rule, 'stroke-width': cptToPt(RULE_THICK * 2n) },
     }));
 
@@ -312,12 +318,13 @@ export function renderCard(card, rectCpt, tier, theme) {
     if (typeof totalObj === 'number') {
       const content = formatMinor(totalObj, cur.exponent);
       children.push(text({
-        x: colX.amount + colWidths.amount - textWidth(content, fontSizeBody, { mono: true }),
+        x: colX.amount + colWidths.amount,
         y,
         content,
         attrs: {
           'font-family': font.monospace,
           'font-size': `${cptToPt(fontSizeBody)}pt`,
+          'text-anchor': 'end',
           'font-weight': '600',
           fill: theme.fg,
         },
@@ -327,12 +334,13 @@ export function renderCard(card, rectCpt, tier, theme) {
         if (typeof totalObj[k] === 'number') {
           const content = formatMinor(totalObj[k], cur.exponent);
           children.push(text({
-            x: colX[k] + colWidths[k] - textWidth(content, fontSizeBody, { mono: true }),
+            x: colX[k] + colWidths[k],
             y,
             content,
             attrs: {
               'font-family': font.monospace,
               'font-size': `${cptToPt(fontSizeBody)}pt`,
+              'text-anchor': 'end',
               'font-weight': '600',
               fill: theme.fg,
             },
@@ -343,20 +351,27 @@ export function renderCard(card, rectCpt, tier, theme) {
     y += ROW_H + ROW_H / 2n;
   }
 
-  // ---- Checks footer ----
-  const footerY = inner.y + inner.h - CHECK_ROW_H;
+  // ---- Checks footer: one check per line, so long names never collide ----
+  const checks = card.checks || [];
+  const checkLineH = (fontSizeCaption * 3n) / 2n;
+  const footerH = CHECK_ROW_H / 2n + checkLineH * BigInt(Math.max(1, checks.length));
+  // If the sections need more room than the frame has, the drawing grows
+  // taller instead of the footer landing on the rows; the viewBox then
+  // scales the whole card down to fit the frame.
+  const contentBottom = y + footerH;
+  const bottom = contentBottom > inner.y + inner.h ? contentBottom : inner.y + inner.h;
+  const footerY = bottom - footerH;
+  const outH = bottom + PAD_Y;
   children.push(line({
     x1: inner.x, y1: footerY, x2: inner.x + inner.w, y2: footerY,
     attrs: { stroke: theme.rule, 'stroke-width': cptToPt(RULE_THICK) },
   }));
-  let checkX = inner.x;
-  const checkY = footerY + fontSizeCaption * 2n;
-  for (const check of card.checks || []) {
+  checks.forEach((check, i) => {
     const marker = check.pass ? '✓' : '✗';
     const text_ = `${marker} ${check.name}`;
-    const clip = truncateWithEllipsis(text_, inner.w / 2n, fontSizeCaption);
+    const clip = truncateWithEllipsis(text_, inner.w, fontSizeCaption);
     children.push(text({
-      x: checkX, y: checkY,
+      x: inner.x, y: footerY + checkLineH * BigInt(i + 1),
       content: clip,
       attrs: {
         'font-family': font.family,
@@ -365,12 +380,11 @@ export function renderCard(card, rectCpt, tier, theme) {
       },
       title: check.detail ? `${text_} — ${check.detail}` : text_,
     }));
-    checkX += inner.w / 2n;
-  }
+  });
 
   return svg({
     widthCpt: rectCpt.w,
-    heightCpt: rectCpt.h,
+    heightCpt: outH > rectCpt.h ? outH : rectCpt.h,
     children,
     attrs: {
       role: 'img',

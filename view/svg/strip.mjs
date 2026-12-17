@@ -8,7 +8,7 @@
 // computes money. The layout is deterministic given the strip data.
 
 import { cptToPt, rect, line, text, group, svg } from './primitives.mjs';
-import { textWidth, truncateWithEllipsis } from './text.mjs';
+import { truncateWithEllipsis } from './text.mjs';
 
 const PAD_X = 800n;
 const PAD_Y = 400n;
@@ -86,16 +86,20 @@ export function renderStrip(strip, rectCpt, theme, { currency } = {}) {
   let y = inner.y + FONT + ROW_H;
   if (strip.figures && strip.figures.length > 0) {
     // Compute the amount column widths from the maximum formatted length.
-    let maxOpening = 1, maxChange = 1, maxClosing = 1;
+    // Headers count too, and each column keeps two characters of air, so
+    // neighbouring columns cannot run into each other.
+    let maxOpening = 'opening'.length, maxChange = 'change'.length, maxClosing = 'closing'.length;
     for (const f of strip.figures) {
       maxOpening = Math.max(maxOpening, formatMinor(f.opening ?? 0, exponent).length);
       maxChange  = Math.max(maxChange,  formatDelta(f.change ?? 0, exponent).length);
       maxClosing = Math.max(maxClosing, formatMinor(f.closing ?? 0, exponent).length);
     }
-    const charW = (BigInt(600) * FONT) / 1000n; // mono 600 ppm
-    const colW1 = BigInt(maxOpening) * charW + 400n;
-    const colW2 = BigInt(maxChange) * charW + 400n;
-    const colW3 = BigInt(maxClosing) * charW + 400n;
+    // 720 ppm, not the nominal 600: the monospace font the browser picks
+    // may be wider than the estimate, so columns keep headroom.
+    const charW = (BigInt(720) * FONT) / 1000n;
+    const colW1 = BigInt(maxOpening + 3) * charW;
+    const colW2 = BigInt(maxChange + 3) * charW;
+    const colW3 = BigInt(maxClosing + 3) * charW;
     const labelW = inner.w - colW1 - colW2 - colW3 - 800n;
     const xOpening = inner.x + labelW;
     const xChange = xOpening + colW1;
@@ -117,12 +121,13 @@ export function renderStrip(strip, rectCpt, theme, { currency } = {}) {
       [xClosing, colW3, 'closing'],
     ]) {
       children.push(text({
-        x: x + w - textWidth(label, FONT, { mono: true }),
+        x: x + w,
         y,
         content: label,
         attrs: {
           'font-family': font.monospace,
           'font-size': `${cptToPt(FONT)}pt`,
+          'text-anchor': 'end',
           fill: theme.muted,
         },
       }));
@@ -149,23 +154,23 @@ export function renderStrip(strip, rectCpt, theme, { currency } = {}) {
       const ch = formatDelta(f.change ?? 0, exponent);
       const cl = formatMinor(f.closing ?? 0, exponent);
       children.push(text({
-        x: xOpening + colW1 - textWidth(op, FONT, { mono: true }),
+        x: xOpening + colW1,
         y, content: op,
-        attrs: { 'font-family': font.monospace, 'font-size': `${cptToPt(FONT)}pt`, fill: theme.fg },
+        attrs: { 'font-family': font.monospace, 'font-size': `${cptToPt(FONT)}pt`, 'text-anchor': 'end', fill: theme.fg },
       }));
       children.push(text({
-        x: xChange + colW2 - textWidth(ch, FONT, { mono: true }),
+        x: xChange + colW2,
         y, content: ch,
         attrs: {
-          'font-family': font.monospace, 'font-size': `${cptToPt(FONT)}pt`,
+          'font-family': font.monospace, 'font-size': `${cptToPt(FONT)}pt`, 'text-anchor': 'end',
           fill: (f.change ?? 0) > 0 ? theme.positive
             : (f.change ?? 0) < 0 ? theme.danger : theme.fg,
         },
       }));
       children.push(text({
-        x: xClosing + colW3 - textWidth(cl, FONT, { mono: true }),
+        x: xClosing + colW3,
         y, content: cl,
-        attrs: { 'font-family': font.monospace, 'font-size': `${cptToPt(FONT)}pt`, fill: theme.fg },
+        attrs: { 'font-family': font.monospace, 'font-size': `${cptToPt(FONT)}pt`, 'text-anchor': 'end', fill: theme.fg },
       }));
       y += ROW_H;
     }

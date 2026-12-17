@@ -58,6 +58,9 @@ const AREA_RULES = [
   // Account sourcing (staging only): node: built-ins, its own files, and the
   // core files in SOURCING_ALLOWED_CORE_FILES.
   ['sourcing',          { paths: ['core'], bare: [] }],
+  // Windows desktop shell: embeds the engine's server in Electron. May
+  // import the server (which brings the engine with it) and electron only.
+  ['desktop',           { paths: ['server'], bare: ['electron'] }],
   ['test',              'ANY'],
   ['scripts',           'ANY'],
 ];

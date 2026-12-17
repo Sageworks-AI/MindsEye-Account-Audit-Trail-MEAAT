@@ -107,9 +107,52 @@ a:hover { text-decoration: underline; }
 .app-header .head-info .ok    { color: var(--ok); }
 .app-header .head-info .fail  { color: var(--fail); }
 
+/* Everything below the header: the workspace takes the remaining height,
+ * the input layer (Input mode) sits under it as a bounded panel. */
+.app-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.app-main > .workspace { flex: 1 1 auto; }
+
+.command-box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 720px;
+}
+.command-box input { flex: 1 1 auto; min-width: 0; width: auto; }
+.command-box button { flex: 0 0 auto; }
+.command-box .command-error {
+  flex: 0 1 auto;
+  color: var(--fail);
+  font-size: var(--fs-caption);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.input-layer {
+  flex: 0 0 auto;
+  max-height: 45%;
+  overflow-y: auto;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+  padding: var(--space-3) var(--space-4);
+}
+.input-layer .entry-form-row { display: flex; gap: var(--space-2); margin-bottom: var(--space-2); }
+.input-layer .input-error { color: var(--fail); font-size: var(--fs-caption); margin-bottom: var(--space-2); }
+
+/* The strip row sizes to its content (at least --strip-h, at most a third
+ * of the workspace), so the strip SVG is never clipped. */
 .workspace {
   display: grid;
-  grid-template-rows: var(--timebar-h) 1fr var(--strip-h);
+  grid-template-rows: var(--timebar-h) minmax(0, 1fr) auto;
   min-height: 0;
   overflow: hidden;
 }
@@ -144,7 +187,8 @@ a:hover { text-decoration: underline; }
               width 220ms cubic-bezier(0.25, 0.1, 0.25, 1),
               height 220ms cubic-bezier(0.25, 0.1, 0.25, 1);
 }
-.page-frame > svg { display: block; width: 100%; height: 100%; }
+.page-frame > div { width: 100%; height: 100%; }
+.page-frame svg { display: block; width: 100%; height: 100%; }
 
 .page-frame .page-error {
   padding: var(--space-3);
@@ -167,9 +211,11 @@ a:hover { text-decoration: underline; }
 .sequence-strip {
   border-top: 1px solid var(--rule);
   background: var(--paper);
-  overflow: hidden;
+  min-height: var(--strip-h);
+  max-height: 33vh;
+  overflow-y: auto;
 }
-.sequence-strip > svg { display: block; width: 100%; height: 100%; }
+.sequence-strip svg { display: block; width: 100%; height: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   .page-frame { transition: none; }
