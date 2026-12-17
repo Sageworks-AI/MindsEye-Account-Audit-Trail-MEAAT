@@ -47,7 +47,8 @@
     "client:build": "vite build --config client/app/vite.config.mjs",
     "client:dev": "vite --config client/app/vite.config.mjs",
     "client:demo-build": "node scripts/client/build-demo.mjs",
-    "client:demo-dev": "vite --config client/demo/vite.config.mjs"
+    "client:demo-dev": "vite --config client/demo/vite.config.mjs",
+    "client:browser-build": "node scripts/client/build-engine-browser.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
