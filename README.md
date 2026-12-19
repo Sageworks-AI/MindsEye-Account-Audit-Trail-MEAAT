@@ -1,4 +1,6 @@
 # Mind's Eye Account Audit Trail (MEAAT)
+[![DOI](https://zenodo.org/badge/github/1455810609.svg)](https://doi.org/10.5281/zenodo.25412852)
+
 
 **Books for small businesses where every number traces back to where it came from, and anyone can prove nothing was changed.**
 A SageWorks AI project.
